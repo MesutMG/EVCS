@@ -4,7 +4,7 @@
 	         AnyLogic Project File
 *************************************************
 -->
-<AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.10.202609221911" AlpVersion="8.9.10">
+<AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.10.202609231424" AlpVersion="8.9.10">
 <Model>
 	<Id>1795716024141</Id>
 	<Name><![CDATA[EVCS]]></Name>
@@ -290,8 +290,17 @@
 						<Condition><![CDATA[false]]></Condition>
 					</Properties>
 					<Action><![CDATA[int h = (int) (time(HOUR) % 24);
+if (w[0] == 0) {
+    double totalWeight = 0;
+    for (int i = 0; i < w.length; i++) {
+        boolean rushHour = (i >= 7 && i < 10) || (i >= 17 && i < 20);
+        w[i] = rushHour ? 2 : 1;
+        totalWeight += w[i];
+    }
+    for (int i = 0; i < w.length; i++) w[i] /= totalWeight;
+}
 if (h == 0) dailyN = triangular(nMin, nMode, nMax);
-source.set_rate(dailyN * w[h] / 3600.0);   // araç/saat → araç/dakika]]></Action>
+source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 				</Event>
 			</Events>
 
@@ -614,7 +623,7 @@ initialSOC = triangular(0.05, 0.35, 0.60);
 targetSOC  = triangular(0.80, 0.90, 1.00);
 patience   = triangular(5, 15, 30);
 
-energyNeeded = (targetSOC - initialSOC) * batteryCapacity;]]></StartupCode>
+energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1796050190879</Id>

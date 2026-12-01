@@ -222,6 +222,56 @@
 						</ParameterEditor>
 					</Properties>                 
 				</Variable>
+				<Variable Class="Parameter">
+					<Id>1796081300001</Id>
+					<Name><![CDATA[acChargingPowerKw]]></Name>
+					<Description><![CDATA[AC charging-point power in kW, constant across all hours.]]></Description>
+					<X>270</X><Y>280</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[9]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1796081300002</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1796081300003</Id>
+					<Name><![CDATA[dcChargingPowerKw]]></Name>
+					<Description><![CDATA[DC charging-point power in kW, constant across all hours.]]></Description>
+					<X>270</X><Y>320</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[15]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1796081300004</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
 			</Variables>
 			<Connectors>
 				<Connector>
@@ -289,7 +339,7 @@
 						</RecurrenceCode>
 						<Condition><![CDATA[false]]></Condition>
 					</Properties>
-					<Action><![CDATA[int h = (int) (time(HOUR) % 24);
+					<Action><![CDATA[int h = (int) time(HOUR) % 24;
 if (w[0] == 0) {
     double totalWeight = 0;
     for (int i = 0; i < w.length; i++) {
@@ -299,7 +349,7 @@ if (w[0] == 0) {
     }
     for (int i = 0; i < w.length; i++) w[i] /= totalWeight;
 }
-if (h == 0) dailyN = triangular(nMin, nMode, nMax);
+if (h == 0) dailyN = triangular(nMin, nMax, nMode);
 source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 				</Event>
 			</Events>
@@ -331,7 +381,7 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						<Parameter>
 							<Name><![CDATA[rate]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[1]]></Code>
+								<Code><![CDATA[0]]></Code>
 								<Unit Class="RateUnits"><![CDATA[PER_HOUR]]></Unit>
 							</Value>
 						</Parameter>
@@ -499,7 +549,7 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 							<Name><![CDATA[onAtExit]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[traceln(agent.vehicleType + " | " + agent.batteryCapacity + " kWh | "
-        + agent.initialSOC + " | " + agent.patience + " dk");]]></Code>
+        + agent.initialSOC + " | " + agent.patience + " dk | t=" + time() + " dk");]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -610,18 +660,37 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 		<ActiveObjectClass>
 			<Id>1796050190882</Id>
 			<Name><![CDATA[EV]]></Name>
-			<StartupCode><![CDATA[double r = uniform();   // 0 ile 1 arası rastgele sayı
-if (r < 0.35) {
-    vehicleType = 1; batteryCapacity = 40;  maxChargingRate = 50;
-} else if (r < 0.80) {
-    vehicleType = 2; batteryCapacity = 90;  maxChargingRate = 100;
+			<StartupCode><![CDATA[// Vehicle mix: 35% small, 45% medium and 20% large.
+double typeDraw = uniform();
+double lowSocCutoff;
+double mediumSocCutoff;
+
+if (typeDraw < 0.35) {
+    vehicleType = 1;
+    batteryCapacity = 40;
+    maxChargingRate = 50;
+    lowSocCutoff = 0.40;
+    mediumSocCutoff = 0.75;
+} else if (typeDraw < 0.80) {
+    vehicleType = 2;
+    batteryCapacity = 90;
+    maxChargingRate = 100;
+    lowSocCutoff = 1.0 / 3;
+    mediumSocCutoff = 2.0 / 3;
 } else {
-    vehicleType = 3; batteryCapacity = 120; maxChargingRate = 150;
+    vehicleType = 3;
+    batteryCapacity = 120;
+    maxChargingRate = 150;
+    lowSocCutoff = 0.25;
+    mediumSocCutoff = 0.60;
 }
 
-initialSOC = triangular(0.05, 0.35, 0.60);
-targetSOC  = triangular(0.80, 0.90, 1.00);
-patience   = triangular(5, 15, 30);
+// Assumed SOC probabilities conditional on vehicle type; one draw per arrival.
+double socDraw = uniform();
+initialSOC = socDraw < lowSocCutoff ? 0.05
+        : socDraw < mediumSocCutoff ? 0.40 : 0.55;
+targetSOC = triangular(0.80, 1.00, 0.90);
+patience = triangular(5, 30, 15); // minutes
 
 energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></StartupCode>
 			<Generic>false</Generic>
@@ -729,7 +798,7 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 				<Variable Class="PlainVariable">
 					<Id>1796050190884</Id>
 					<Name><![CDATA[vehicleType]]></Name>
-					<Description><![CDATA[Either 1, 2 or 3 i think]]></Description>
+					<Description><![CDATA[1: 40 kWh; 2: 90 kWh; 3: 120 kWh.]]></Description>
 					<X>100</X><Y>290</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
@@ -865,10 +934,10 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 			<InitialDate><![CDATA[1795651200000]]></InitialDate>	
 			<InitialTime><![CDATA[0.0]]></InitialTime>	
 			<FinalDate><![CDATA[1798243200000]]></FinalDate>	
-			<FinalTime><![CDATA[100.0]]></FinalTime>	
+			<FinalTime><![CDATA[4320.0]]></FinalTime>	
 		</ModelTimeProperties>
 		<AnimationProperties>
-			<StopNever>true</StopNever>
+			<StopNever>false</StopNever>
 			<ExecutionMode>realTimeScaled</ExecutionMode>
 			<RealTimeScale>1.0</RealTimeScale>
 			<EnableZoomAndPanning>true</EnableZoomAndPanning>
@@ -928,21 +997,27 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 				<Parameter>
 					<ParameterName><![CDATA[nMax]]></ParameterName>
 				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[acChargingPowerKw]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[dcChargingPowerKw]]></ParameterName>
+				</Parameter>
 			</Parameters>
 			<PresentationProperties>
 				<EnableZoomAndPanning>true</EnableZoomAndPanning>
-				<ExecutionMode><![CDATA[realTimeScaled]]></ExecutionMode>
+				<ExecutionMode><![CDATA[virtualTime]]></ExecutionMode>
 				<Title><![CDATA[EVCS : Simulation]]></Title>
 				<EnableDeveloperPanel>true</EnableDeveloperPanel>
 				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
 				<RealTimeScale>1.0</RealTimeScale>
 			</PresentationProperties>
 			<ModelTimeProperties>
-				<StopOption><![CDATA[Never]]></StopOption>
+				<StopOption><![CDATA[Stop at specified time]]></StopOption>
 				<InitialDate><![CDATA[1795651200000]]></InitialDate>
 				<InitialTime><![CDATA[0.0]]></InitialTime>
 				<FinalDate><![CDATA[1798243200000]]></FinalDate>
-				<FinalTime><![CDATA[100.0]]></FinalTime>
+				<FinalTime><![CDATA[4320.0]]></FinalTime>
 			</ModelTimeProperties>
 			<BypassInitialScreen>true</BypassInitialScreen>
 		</SimulationExperiment>	

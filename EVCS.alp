@@ -304,6 +304,22 @@
 						</ParameterEditor>
 					</Properties>                 
 				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796082600005</Id>
+					<Name><![CDATA[nextEvId]]></Name>
+					<Description><![CDATA[Next vehicle ID assigned by Source in this simulation run.]]></Description>
+					<X>270</X><Y>440</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[1]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
 			</Variables>
 			<Connectors>
 				<Connector>
@@ -580,8 +596,11 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[traceln(agent.vehicleType + " | " + agent.batteryCapacity + " kWh | "
-        + agent.initialSOC + " | " + agent.patience + " dk | t=" + time() + " dk");]]></Code>
+								<Code><![CDATA[agent.evId = nextEvId++;
+agent.arrivalTime = time();
+traceln(agent.vehicleType + " | " + agent.batteryCapacity + " kWh | "
+        + agent.initialSOC + " | " + agent.patience + " dk | t=" + agent.arrivalTime
+        + " dk | evId=" + agent.evId);]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -692,6 +711,7 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 		<ActiveObjectClass>
 			<Id>1796050190882</Id>
 			<Name><![CDATA[EV]]></Name>
+			<AdditionalClassCode><![CDATA[public enum Status { InCharge, InQueue }]]></AdditionalClassCode>
 			<StartupCode><![CDATA[// Vehicle mix: 35% small, 45% medium and 20% large.
 double typeDraw = uniform();
 double lowSocCutoff;
@@ -699,18 +719,21 @@ double mediumSocCutoff;
 
 if (typeDraw < 0.35) {
     vehicleType = 1;
+    vehicleCategory = "Small";
     batteryCapacity = 40;
     maxChargingRate = 50;
     lowSocCutoff = 0.40;
     mediumSocCutoff = 0.75;
 } else if (typeDraw < 0.80) {
     vehicleType = 2;
+    vehicleCategory = "Medium";
     batteryCapacity = 90;
     maxChargingRate = 100;
     lowSocCutoff = 1.0 / 3;
     mediumSocCutoff = 2.0 / 3;
 } else {
     vehicleType = 3;
+    vehicleCategory = "Large";
     batteryCapacity = 120;
     maxChargingRate = 150;
     lowSocCutoff = 0.25;
@@ -843,6 +866,7 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 				<Variable Class="PlainVariable">
 					<Id>1796050190886</Id>
 					<Name><![CDATA[batteryCapacity]]></Name>
+					<Description><![CDATA[Maximum battery energy in kWh. Corresponds to currentCapacity in the report.]]></Description>
 					<X>100</X><Y>330</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
@@ -867,6 +891,7 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 				<Variable Class="PlainVariable">
 					<Id>1796050190890</Id>
 					<Name><![CDATA[initialSOC]]></Name>
+					<Description><![CDATA[Battery charge at arrival as a fraction from 0 to 1. Corresponds to initialCapacity in the report.]]></Description>
 					<X>100</X><Y>410</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
@@ -910,6 +935,58 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 					<ShowLabel>true</ShowLabel>
 					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
 						<Type><![CDATA[double]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796082600001</Id>
+					<Name><![CDATA[evId]]></Name>
+					<Description><![CDATA[Unique vehicle ID assigned at Source.]]></Description>
+					<X>310</X><Y>290</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796082600002</Id>
+					<Name><![CDATA[arrivalTime]]></Name>
+					<Description><![CDATA[Time of arrival at Source, in model minutes.]]></Description>
+					<X>310</X><Y>330</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796082600003</Id>
+					<Name><![CDATA[vehicleCategory]]></Name>
+					<Description><![CDATA[Name of the sampled battery and charging-power category.]]></Description>
+					<X>310</X><Y>370</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796082600004</Id>
+					<Name><![CDATA[status]]></Name>
+					<Description><![CDATA[Vehicle phase. Assigned when the vehicle enters the queue or starts charging.]]></Description>
+					<X>310</X><Y>410</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[EV.Status]]></Type>
 					</Properties>
 				</Variable>
 			</Variables>

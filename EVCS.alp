@@ -290,19 +290,43 @@
 						<Condition><![CDATA[false]]></Condition>
 					</Properties>
 					<Action><![CDATA[int h = (int) (time(HOUR) % 24);
-if (w[0] == 0) {
-    double totalWeight = 0;
-    for (int i = 0; i < w.length; i++) {
-        boolean rushHour = (i >= 7 && i < 10) || (i >= 17 && i < 20);
-        w[i] = rushHour ? 2 : 1;
-        totalWeight += w[i];
-    }
-    for (int i = 0; i < w.length; i++) w[i] /= totalWeight;
-}
-if (h == 0) dailyN = triangular(nMin, nMode, nMax);
+if (w[0] == 0) initializeHourlyWeights();
+if (h == 0) dailyN = createDailyDemand();
 source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 				</Event>
 			</Events>
+			<Functions>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[void]]></ReturnType>
+					<Id>1796113121670</Id>
+					<Name><![CDATA[initializeHourlyWeights]]></Name>
+					<X>270</X><Y>280</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[double totalWeight = 0;
+for (int i = 0; i < w.length; i++) {
+    boolean rushHour = (i >= 7 && i < 10) || (i >= 17 && i < 20);
+    w[i] = rushHour ? 2 : 1;
+    totalWeight += w[i];
+}
+for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796113121671</Id>
+					<Name><![CDATA[createDailyDemand]]></Name>
+					<X>270</X><Y>320</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[return triangular(nMin, nMode, nMax);]]></Body>
+				</Function>
+			</Functions>
 
 			<EmbeddedObjects>
 				<EmbeddedObject>
@@ -610,20 +634,11 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 		<ActiveObjectClass>
 			<Id>1796050190882</Id>
 			<Name><![CDATA[EV]]></Name>
-			<StartupCode><![CDATA[double r = uniform();   // 0 ile 1 arası rastgele sayı
-if (r < 0.35) {
-    vehicleType = 1; batteryCapacity = 40;  maxChargingRate = 50;
-} else if (r < 0.80) {
-    vehicleType = 2; batteryCapacity = 90;  maxChargingRate = 100;
-} else {
-    vehicleType = 3; batteryCapacity = 120; maxChargingRate = 150;
-}
-
-initialSOC = triangular(0.05, 0.35, 0.60);
-targetSOC  = triangular(0.80, 0.90, 1.00);
-patience   = triangular(5, 15, 30);
-
-energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></StartupCode>
+			<StartupCode><![CDATA[initializeVehicleSpecs();
+initialSOC = createInitialSOC();
+targetSOC = createTargetSOC();
+patience = createPatience();
+energyNeeded = calculateEnergyNeeded();]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1796050190879</Id>
@@ -812,6 +827,75 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 					</Properties>
 				</Variable>
 			</Variables>
+			<Functions>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[void]]></ReturnType>
+					<Id>1796113121666</Id>
+					<Name><![CDATA[initializeVehicleSpecs]]></Name>
+					<X>350</X><Y>250</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[double r = uniform();   // 0 ile 1 arası rastgele sayı
+if (r < 0.35) {
+    vehicleType = 1; batteryCapacity = 40;  maxChargingRate = 50;
+} else if (r < 0.80) {
+    vehicleType = 2; batteryCapacity = 90;  maxChargingRate = 100;
+} else {
+    vehicleType = 3; batteryCapacity = 120; maxChargingRate = 150;
+}]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796113121665</Id>
+					<Name><![CDATA[createInitialSOC]]></Name>
+					<X>350</X><Y>290</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[return triangular(0.05, 0.35, 0.60);]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796113121667</Id>
+					<Name><![CDATA[createTargetSOC]]></Name>
+					<X>350</X><Y>330</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[return triangular(0.80, 0.90, 1.00);]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796113121668</Id>
+					<Name><![CDATA[createPatience]]></Name>
+					<X>350</X><Y>370</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[return triangular(5, 15, 30);]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796113121669</Id>
+					<Name><![CDATA[calculateEnergyNeeded]]></Name>
+					<X>350</X><Y>410</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[return Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Body>
+				</Function>
+			</Functions>
 
 
 			<Presentation>

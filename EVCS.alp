@@ -11,6 +11,32 @@
 	<EngineVersion>6</EngineVersion>
 	<JavaPackageName><![CDATA[evcs]]></JavaPackageName>
 	<ModelTimeUnit><![CDATA[Minute]]></ModelTimeUnit>
+	<OptionLists>
+		<OptionList>
+			<Id>1796243243386</Id>
+			<Name><![CDATA[CPStatus]]></Name>
+			<Option>
+				<Id>1796243243387</Id>
+				<Name><![CDATA[Free]]></Name>
+			</Option>
+			<Option>
+				<Id>1796243243388</Id>
+				<Name><![CDATA[Busy]]></Name>
+			</Option>
+		</OptionList>
+		<OptionList>
+			<Id>1796243277496</Id>
+			<Name><![CDATA[CPCategory]]></Name>
+			<Option>
+				<Id>1796243277497</Id>
+				<Name><![CDATA[AC]]></Name>
+			</Option>
+			<Option>
+				<Id>1796243277498</Id>
+				<Name><![CDATA[DC]]></Name>
+			</Option>
+		</OptionList>
+	</OptionLists>
 	<Folders>
 	</Folders>
 	<ActiveObjectClasses>
@@ -1191,7 +1217,7 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[qLs.get(0).lineLength++;]]></Code>
+								<Code><![CDATA[qLs.get(0).changeLineLength(1);]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1200,17 +1226,26 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[qLs.get(0).lineLength--;]]></Code>
+								<Code><![CDATA[qLs.get(0).changeLineLength(-1);]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitTimeout]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[qLs.get(0).changeLineLength(-1);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitPreempted]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[qLs.get(0).changeLineLength(-1);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRemove]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[qLs.get(0).changeLineLength(-1);]]></Code>
+							</Value>
 						</Parameter>
 					</Parameters>
 					<ReplicationFlag>false</ReplicationFlag>
@@ -1544,6 +1579,9 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onNewUnit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[((CP) unit).initializeCP(CPCategory.AC);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onDestroyUnit]]></Name>
@@ -1562,6 +1600,9 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onUnitStateChange]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[((CP) unit).status = busy ? CPStatus.Busy : CPStatus.Free;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onMaintenanceStart]]></Name>
@@ -1840,6 +1881,9 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onNewUnit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[((CP) unit).initializeCP(CPCategory.DC);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onDestroyUnit]]></Name>
@@ -1858,6 +1902,9 @@ source.set_rate(dailyN * w[h], PER_HOUR);]]></Action>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onUnitStateChange]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[((CP) unit).status = busy ? CPStatus.Busy : CPStatus.Free;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onMaintenanceStart]]></Name>
@@ -5068,6 +5115,81 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
 			</ScaleRuler>
 			<CurrentLevel>1796139622586</CurrentLevel>
+			<Variables>
+				<Variable Class="PlainVariable">
+					<Id>1796243101419</Id>
+					<Name><![CDATA[cpId]]></Name>
+					<X>100</X><Y>300</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[getId()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796243126376</Id>
+					<Name><![CDATA[chargingPower]]></Name>
+					<X>100</X><Y>350</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796243137344</Id>
+					<Name><![CDATA[status]]></Name>
+					<X>100</X><Y>400</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[CPStatus]]></Type>
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[CPStatus.Free]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796243149023</Id>
+					<Name><![CDATA[cpCategory]]></Name>
+					<X>100</X><Y>450</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[CPCategory]]></Type>
+					</Properties>
+				</Variable>
+			</Variables>
+			<Functions>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796244264854</Id>
+					<Name><![CDATA[initializeCP]]></Name>
+					<X>100</X><Y>500</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Parameter>
+						<Name><![CDATA[category]]></Name>
+						<Type><![CDATA[CPCategory]]></Type>
+					</Parameter>
+					<Body><![CDATA[cpCategory = category;
+chargingPower = (category == CPCategory.AC) ? 9 : 15;]]></Body>
+				</Function>
+			</Functions>
 
 
 			<Presentation>
@@ -5136,7 +5258,9 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 		<ActiveObjectClass>
 			<Id>1796202384583</Id>
 			<Name><![CDATA[QL]]></Name>
-			<StartupCode><![CDATA[qlId = getIndex() + 1;]]></StartupCode>
+			<StartupCode><![CDATA[qlId = getIndex() + 1;
+trackingStartTime = time();
+lastLengthChangeTime = trackingStartTime;]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1796202384586</Id>
@@ -5269,7 +5393,92 @@ energyNeeded = Math.max(0.0, targetSOC - initialSOC) * batteryCapacity;]]></Star
 						</InitialValue>
 					</Properties>
 				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796245323903</Id>
+					<Name><![CDATA[trackingStartTime]]></Name>
+					<X>320</X><Y>300</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="private" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796245323904</Id>
+					<Name><![CDATA[lastLengthChangeTime]]></Name>
+					<X>320</X><Y>350</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="private" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796245323905</Id>
+					<Name><![CDATA[accumulatedLengthTime]]></Name>
+					<X>320</X><Y>400</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="private" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
 			</Variables>
+			<Functions>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796243166045</Id>
+					<Name><![CDATA[calculateMeanLineLength]]></Name>
+					<X>100</X><Y>400</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[double now = time();
+double elapsedTime = now - trackingStartTime;
+if (elapsedTime == 0) {
+    return 0;
+}
+
+double currentLengthTime = lineLength * (now - lastLengthChangeTime);
+return (accumulatedLengthTime + currentLengthTime) / elapsedTime;]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796244726205</Id>
+					<Name><![CDATA[changeLineLength]]></Name>
+					<X>100</X><Y>500</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Parameter>
+						<Name><![CDATA[delta]]></Name>
+						<Type><![CDATA[int]]></Type>
+					</Parameter>
+					<Body><![CDATA[double now = time();
+accumulatedLengthTime += lineLength * (now - lastLengthChangeTime);
+lastLengthChangeTime = now;
+lineLength += delta;]]></Body>
+				</Function>
+			</Functions>
 
 			<ContainerLinks>
 				<ContainerLink>

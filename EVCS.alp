@@ -127,19 +127,19 @@
 				<PublicFlag>true</PublicFlag>
 				<PresentationFlag>true</PresentationFlag>
 				<ShowLabel>true</ShowLabel>
-				<Type>JUNCTION_STOP_LINES</Type>
+				<Type>STOP_LINES</Type>
 				<Junction>1796235168463</Junction>
 				<Line>1796235201231</Line>
 				<Duration Class="CodeValue">
 					<Code><![CDATA[10]]></Code>
 				</Duration>
 				<Duration Class="CodeValue">
-					<Code><![CDATA[15]]></Code>
+					<Code><![CDATA[10]]></Code>
 				</Duration>
 				<DefaultState>RED</DefaultState>
 				<DefaultState>RED</DefaultState>
-				<State>RED</State>
-				<State>RED</State>
+				<State>GREEN</State>
+				<State>GREEN</State>
 			</TrafficLight>
 			<Variables>
 				<Variable Class="PlainVariable">
@@ -890,6 +890,9 @@ carSource.set_rate(dailyN * w[h], PER_HOUR)]]></Action>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[maximumCapacity]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[entityLocation]]></Name>
@@ -1926,7 +1929,7 @@ carSource.set_rate(dailyN * w[h], PER_HOUR)]]></Action>
 						<Parameter>
 							<Name><![CDATA[delayTime]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[uniform(20,60);]]></Code>
+								<Code><![CDATA[uniform(20,60) + 20;//test]]></Code>
 								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
 							</Value>
 						</Parameter>
@@ -2317,7 +2320,7 @@ carSource.set_rate(dailyN * w[h], PER_HOUR)]]></Action>
 						<Parameter>
 							<Name><![CDATA[delayTime]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[uniform(10,30);]]></Code>
+								<Code><![CDATA[uniform(10,30) + 20; //test]]></Code>
 								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
 							</Value>
 						</Parameter>
@@ -2713,18 +2716,38 @@ carSource.set_rate(dailyN * w[h], PER_HOUR)]]></Action>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[length]]></Name>
+							<Value Class="CodeUnitValue">
+								<Code><![CDATA[4]]></Code>
+								<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[initialSpeed]]></Name>
+							<Value Class="CodeUnitValue">
+								<Code><![CDATA[20]]></Code>
+								<Unit Class="SpeedUnits"><![CDATA[KPH]]></Unit>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[preferredSpeed]]></Name>
+							<Value Class="CodeUnitValue">
+								<Code><![CDATA[20]]></Code>
+								<Unit Class="SpeedUnits"><![CDATA[KPH]]></Unit>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[maxAcceleration]]></Name>
+							<Value Class="CodeUnitValue">
+								<Code><![CDATA[0.5]]></Code>
+								<Unit Class="AccelerationUnits"><![CDATA[MPS_SQ]]></Unit>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[maxDeceleration]]></Name>
+							<Value Class="CodeUnitValue">
+								<Code><![CDATA[2]]></Code>
+								<Unit Class="AccelerationUnits"><![CDATA[MPS_SQ]]></Unit>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[addCarToCustomPopulation]]></Name>
@@ -2736,7 +2759,7 @@ carSource.set_rate(dailyN * w[h], PER_HOUR)]]></Action>
 							<Name><![CDATA[onExit]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[//traceln(agent.vehicleType + " | " + agent.batteryCapacity + " kWh | "
-  //      + agent.initialSOC + " | " + agent.patience + " dk");]]></Code>
+//        + agent.initialSOC + " | " + agent.patience + " dk");]]></Code>
 							</Value>
 						</Parameter>
 					</Parameters>
@@ -3181,6 +3204,9 @@ carSource.set_rate(dailyN * w[h], PER_HOUR)]]></Action>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[stopLineBehavior]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[self.STOP_BEFORE_STOP_LINE]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[throughRoads]]></Name>

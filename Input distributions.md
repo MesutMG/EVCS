@@ -10,4 +10,5 @@
    | 120 kWh | 25% | 35% | 40% |
 
 4. **EV patience** — Triangular distribution (minimum 5, mode 15, maximum 30 minutes).
-5. **Charging power** — Deterministic and constant throughout the run. AC is 9 kW and DC is 15 kW.
+5. **EV Charging point selection** — Bernoulli distribution. The probabilities of DC charge point selection while both types have at least one empty point is determined by vehicle type. These are: 30% for 40kWh, 60% for 90kWh, 85% for 120kWh. 
+6. **Charging power** — Deterministic and constant throughout the run. AC is 9 kW and DC is 15 kW.

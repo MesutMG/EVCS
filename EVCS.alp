@@ -400,7 +400,7 @@ openDispatchIfAvailable();]]></StartupCode>
 							<EditorContolType>TEXT_BOX</EditorContolType>
 							<MinSliderValue><![CDATA[0]]></MinSliderValue>
 							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>SEPARATE_SECTION</DelimeterType>
+							<DelimeterType>SEPARATOR</DelimeterType>
 						</ParameterEditor>
 					</Properties>                 
 				</Variable>
@@ -944,7 +944,7 @@ openDispatchIfAvailable();]]></StartupCode>
 				<Connector>
 					<Id>1796397725860</Id>
 					<Name><![CDATA[connector1]]></Name>
-					<X>110</X><Y>1025</Y>
+					<X>115</X><Y>1050</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -971,7 +971,8 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>30</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>-25</Y></Point>
+						<Point><X>25</X><Y>-25</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -1043,7 +1044,7 @@ openDispatchIfAvailable();]]></StartupCode>
 				<Connector>
 					<Id>1796397805705</Id>
 					<Name><![CDATA[connector3]]></Name>
-					<X>100</X><Y>1035</Y>
+					<X>105</X><Y>1060</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1070,8 +1071,8 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>70</Y></Point>
-						<Point><X>15</X><Y>70</Y></Point>
+						<Point><X>-5</X><Y>45</Y></Point>
+						<Point><X>10</X><Y>45</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -1104,14 +1105,13 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-55</X><Y>20</Y></Point>
-						<Point><X>-55</X><Y>65</Y></Point>
+						<Point><X>-65</X><Y>90</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796400002660</Id>
 					<Name><![CDATA[connectorDesignAlt]]></Name>
-					<X>55</X><Y>1025</Y>
+					<X>45</X><Y>1050</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1138,13 +1138,13 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>35</X><Y>0</Y></Point>
+						<Point><X>50</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796400002662</Id>
 					<Name><![CDATA[connectorDesignBase]]></Name>
-					<X>45</X><Y>1035</Y>
+					<X>35</X><Y>1060</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1171,8 +1171,8 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>135</Y></Point>
-						<Point><X>70</X><Y>135</Y></Point>
+						<Point><X>10</X><Y>110</Y></Point>
+						<Point><X>80</X><Y>110</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -1445,7 +1445,7 @@ openDispatchIfAvailable();]]></StartupCode>
 				<Connector>
 					<Id>1796398068870</Id>
 					<Name><![CDATA[connector8]]></Name>
-					<X>586</X><Y>951</Y>
+					<X>640</X><Y>950</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1472,13 +1472,13 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-31</X><Y>-1</Y></Point>
+						<Point><X>-60</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796398080078</Id>
 					<Name><![CDATA[connector20]]></Name>
-					<X>596</X><Y>951</Y>
+					<X>650</X><Y>950</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1505,7 +1505,7 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>114</X><Y>49</Y></Point>
+						<Point><X>60</X><Y>50</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -1643,7 +1643,7 @@ openDispatchIfAvailable();]]></StartupCode>
 				<Connector>
 					<Id>1796398259171</Id>
 					<Name><![CDATA[connector5]]></Name>
-					<X>480</X><Y>950</Y>
+					<X>500</X><Y>950</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1670,13 +1670,13 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-40</X><Y>0</Y></Point>
+						<Point><X>-60</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796398261197</Id>
 					<Name><![CDATA[connector19]]></Name>
-					<X>490</X><Y>950</Y>
+					<X>510</X><Y>950</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1703,7 +1703,7 @@ openDispatchIfAvailable();]]></StartupCode>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>25</X><Y>0</Y></Point>
+						<Point><X>30</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -1841,7 +1841,7 @@ openDispatchIfAvailable();]]></StartupCode>
 					<Action><![CDATA[int h = (int) (time(MINUTE) % 24);
 if (w[0] == 0) initializeHourlyWeights();
 if (h == 0) dailyN = createDailyDemand();
-carSource.set_rate(dailyN * w[h], PER_MINUTE);]]></Action>
+carSource.set_rate(dailyN * w[h] / 0.8, PER_MINUTE);]]></Action>
 				</Event>
 				<Event>
 					<Id>1796370000002</Id>
@@ -2086,7 +2086,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 							<Name><![CDATA[timeout]]></Name>
 							<Value Class="CodeUnitValue">
 								<Code><![CDATA[agent.patienceDeadline > 0 ? Math.max(0, agent.patienceDeadline - time(MINUTE)) : agent.patience]]></Code>
-								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+								<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -2205,7 +2205,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 							<Name><![CDATA[timeout]]></Name>
 							<Value Class="CodeUnitValue">
 								<Code><![CDATA[agent.patienceDeadline > 0 ? Math.max(0, agent.patienceDeadline - time(MINUTE)) : agent.patience]]></Code>
-								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+								<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -2276,7 +2276,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 				<EmbeddedObject>
 					<Id>1796139749503</Id>
 					<Name><![CDATA[selectOutput]]></Name>
-					<X>80</X><Y>1015</Y>
+					<X>85</X><Y>1040</Y>
 					<Label><X>-25</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2441,7 +2441,7 @@ qLs.get(0).changeLineLength(1);]]></Code>
 				<EmbeddedObject>
 					<Id>1796148504244</Id>
 					<Name><![CDATA[poolAC]]></Name>
-					<X>745</X><Y>1150</Y>
+					<X>750</X><Y>1155</Y>
 					<Label><X>-25</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3386,7 +3386,7 @@ openDispatchIfAvailable();]]></Code>
 				<EmbeddedObject>
 					<Id>1796157451077</Id>
 					<Name><![CDATA[delayAC]]></Name>
-					<X>515</X><Y>930</Y>
+					<X>540</X><Y>930</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4809,7 +4809,7 @@ openDispatchIfAvailable();]]></Code>
 							<Name><![CDATA[timeout]]></Name>
 							<Value Class="CodeUnitValue">
 								<Code><![CDATA[agent.patienceDeadline > 0 ? Math.max(0, agent.patienceDeadline - time(MINUTE)) : agent.patience]]></Code>
-								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+								<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -5090,7 +5090,7 @@ openDispatchIfAvailable();]]></Code>
 				<EmbeddedObject>
 					<Id>1796400002650</Id>
 					<Name><![CDATA[selectDesign]]></Name>
-					<X>25</X><Y>1015</Y>
+					<X>15</X><Y>1040</Y>
 					<Label><X>-25</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5169,7 +5169,7 @@ openDispatchIfAvailable();]]></Code>
 				<EmbeddedObject>
 					<Id>1796300274803</Id>
 					<Name><![CDATA[startAC]]></Name>
-					<X>480</X><Y>930</Y>
+					<X>500</X><Y>930</Y>
 					<Label><X>-45</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5218,7 +5218,7 @@ openDispatchIfAvailable();]]></Code>
 				<EmbeddedObject>
 					<Id>1796300312022</Id>
 					<Name><![CDATA[endAC]]></Name>
-					<X>566</X><Y>931</Y>
+					<X>620</X><Y>930</Y>
 					<Label><X>-35</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5812,7 +5812,7 @@ openDispatchIfAvailable();]]></Code>
 						<Parameter>
 							<Name><![CDATA[probability]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[0.8]]></Code>
+								<Code><![CDATA[0.2]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -10003,7 +10003,7 @@ if (r < 0.35) {
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
-					<Body><![CDATA[return triangular(0.05, 0.35, 0.60);]]></Body>
+					<Body><![CDATA[return batteryCapacity / 100.0;]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -10027,7 +10027,12 @@ if (r < 0.35) {
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
-					<Body><![CDATA[return triangular(5, 15, 30);]]></Body>
+					<Body><![CDATA[if (((Main) getEngine().getRoot()).alternativeDesign) {
+    double p;
+    do { p = normal(5, 20); } while (p < 5 || p > 30);   // Normal(mean 20, sd 5), kept within 5-30 min
+    return p;
+}
+return triangular(5, 15, 30);]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -10039,7 +10044,7 @@ if (r < 0.35) {
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
-					<Body><![CDATA[return Math.max(0.0, targetSOC - initialSOC) * maximumCapacity;]]></Body>
+					<Body><![CDATA[return Math.max(0.0, targetSOC - initialSOC) * (vehicleType == 1 ? 40 : vehicleType == 2 ? 90 : 120);]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -10750,9 +10755,15 @@ lineLength += delta;]]></Body>
 				</Parameter>
 				<Parameter>
 					<ParameterName><![CDATA[queueCapacity]]></ParameterName>
+					<ParameterValue Class="CodeValue">
+						<Code><![CDATA[6]]></Code>
+					</ParameterValue>
 				</Parameter>
 				<Parameter>
 					<ParameterName><![CDATA[alternativeDesign]]></ParameterName>
+					<ParameterValue Class="CodeValue">
+						<Code><![CDATA[false]]></Code>
+					</ParameterValue>
 				</Parameter>
 			</Parameters>
 			<PresentationProperties>
@@ -10767,8 +10778,8 @@ lineLength += delta;]]></Body>
 				<StopOption><![CDATA[Stop at specified time]]></StopOption>
 				<InitialDate><![CDATA[1795651200000]]></InitialDate>
 				<InitialTime><![CDATA[0.0]]></InitialTime>
-				<FinalDate><![CDATA[1795669140000]]></FinalDate>
-				<FinalTime><![CDATA[299.0]]></FinalTime>
+				<FinalDate><![CDATA[1795655520000]]></FinalDate>
+				<FinalTime><![CDATA[72.0]]></FinalTime>
 			</ModelTimeProperties>
 			<BypassInitialScreen>true</BypassInitialScreen>
 		</SimulationExperiment>	

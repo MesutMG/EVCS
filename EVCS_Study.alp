@@ -1,0 +1,930 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+*************************************************
+	         AnyLogic Project File
+*************************************************
+--><AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.10.202609221911" AlpVersion="8.9.10">
+<Model>
+	<Id>1795716024141</Id>
+	<Name><![CDATA[EVCS_Study]]></Name>
+	<EngineVersion>6</EngineVersion>
+	<JavaPackageName><![CDATA[evcs_study]]></JavaPackageName>
+	<ModelTimeUnit><![CDATA[Minute]]></ModelTimeUnit>
+
+	<ActiveObjectClasses>
+		<!--   =========   Active Object Class   ========  -->
+		<ActiveObjectClass>
+			<Id>1795716024145</Id>
+			<Name><![CDATA[Main]]></Name>
+			<StartupCode><![CDATA[initializeStudy();]]></StartupCode>
+			<Generic>false</Generic>
+			<GenericParameter>
+				<Id>1795716024148</Id>
+				<Name><![CDATA[1795716024148]]></Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code><![CDATA[T extends Agent]]></Code>
+				</GenericParameterValue>
+				<GenericParameterLabel><![CDATA[Generic parameter:]]></GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>ENTITY</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor>-4144960</SceneBackgroundColor>
+            <EnvironmentResourceRef/>
+            <EnvironmentType>NONE</EnvironmentType>
+            <EnvironmentRotationX>0</EnvironmentRotationX>
+            <EnvironmentRotationY>0</EnvironmentRotationY>
+            <EnvironmentRotationZ>0</EnvironmentRotationZ>
+            <EnvironmentIntensity>1</EnvironmentIntensity>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>false</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code><![CDATA[10]]></Code>
+					<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
+				</VelocityCode>
+				<MessageType><![CDATA[Object]]></MessageType>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+				<EnableSteps>false</EnableSteps>
+				<StepDurationCode Class="CodeUnitValue">
+					<Code><![CDATA[1.0]]></Code>
+					<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+				</StepDurationCode>
+				<SpaceType>CONTINUOUS</SpaceType>
+				<WidthCode><![CDATA[500]]></WidthCode>
+				<HeightCode><![CDATA[500]]></HeightCode>
+				<ZHeightCode><![CDATA[0]]></ZHeightCode>
+				<ColumnsCountCode><![CDATA[100]]></ColumnsCountCode>
+				<RowsCountCode><![CDATA[100]]></RowsCountCode>
+				<NeigborhoodType>MOORE</NeigborhoodType>
+				<LayoutType>USER_DEF</LayoutType>
+				<NetworkType>USER_DEF</NetworkType>
+				<ConnectionsPerAgentCode><![CDATA[2]]></ConnectionsPerAgentCode>
+				<ConnectionsRangeCode><![CDATA[50]]></ConnectionsRangeCode>
+				<NeighborLinkFractionCode><![CDATA[0.95]]></NeighborLinkFractionCode>
+				<MCode><![CDATA[10]]></MCode>
+				<LineStyle>SOLID</LineStyle>
+				<LineWidth>1</LineWidth>
+				<LineColor>-16777216</LineColor>
+				<LineZOrder>UNDER_AGENTS</LineZOrder>
+				<LineArrow>NONE</LineArrow>
+				<LineArrowPosition>END</LineArrowPosition>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+					<Id>1795716024144</Id>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1795766400000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code><![CDATA[0]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code><![CDATA[1]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+				<Id>1795716024146</Id>
+				<Name><![CDATA[scale]]></Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>25</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>10</Scale>
+				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1795716024149</CurrentLevel>
+			
+			<Variables><Variable Class="Parameter">
+					<Id>1796202621895</Id>
+					<Name><![CDATA[queueCapacity]]></Name>
+					<X>40</X><Y>-130</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[int]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[10]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1796202621893</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable><Variable Class="Parameter">
+					<Id>1796600000000</Id>
+					<Name><![CDATA[studySeed]]></Name>
+					<X>210</X><Y>-130</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[long]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[new java.util.Random(3081).nextLong()]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1796600000001</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable><Variable Class="Parameter">
+					<Id>1796600000002</Id>
+					<Name><![CDATA[acPower]]></Name>
+					<X>360</X><Y>-130</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[9.0]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1796600000003</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable><Variable Class="Parameter">
+					<Id>1796600000004</Id>
+					<Name><![CDATA[dcPower]]></Name>
+					<X>510</X><Y>-130</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[15.0]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1796600000005</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable><Variable Class="PlainVariable">
+					<Id>1796600000006</Id>
+					<Name><![CDATA[studyTick]]></Name>
+					<X>40</X><Y>-90</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[java.util.function.DoubleConsumer]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[null]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable><Variable Class="PlainVariable">
+					<Id>1796600000007</Id>
+					<Name><![CDATA[baseResults]]></Name>
+					<X>210</X><Y>-90</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable><Variable Class="PlainVariable">
+					<Id>1796600000008</Id>
+					<Name><![CDATA[alternativeResults]]></Name>
+					<X>380</X><Y>-90</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable></Variables>
+			
+			<Events><Event>
+					<Id>1796050223692</Id>
+					<Name><![CDATA[updateStudy]]></Name>
+					<X>40</X><Y>-45</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties TriggerType="timeout" Mode="cyclic">
+						<Timeout Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+						</Timeout>
+						<Rate Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="RateUnits"><![CDATA[PER_MINUTE]]></Unit>
+						</Rate>
+						<Id>1796050223690</Id>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1795852800000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code><![CDATA[0]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+						</RecurrenceCode>
+						<Condition><![CDATA[false]]></Condition>
+					</Properties>
+					<Action><![CDATA[if (studyTick != null) studyTick.accept(Math.min(4320.0, time(MINUTE)));]]></Action>
+				</Event></Events>
+			<Functions><Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[void]]></ReturnType>
+					<Id>1796400000500</Id>
+					<Name><![CDATA[initializeStudy]]></Name>
+					<X>210</X><Y>-45</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[final class StationStudy {
+    static final int AC = 0, DC = 1;
+    static final double HORIZON = 72 * 60;
+    static final double[] POWER = {9, 15};
+    static final double[] BATTERY = {40, 90, 120};
+    static final double[] EV_LIMIT = {50, 100, 150};
+    static final double[] DC_PREFERENCE = {.30, .60, .85};
+    static final double[][] SOC_THRESHOLDS = {{.40, .75}, {1.0 / 3, 2.0 / 3}, {.25, .60}};
+    static final String HEADERS = "mean_wait_min,ac_util_pct,dc_util_pct,balk_pct,renege_pct,"
+        + "energy_delivered_kwh,completed_energy_kwh,mean_queue,max_queue,arrivals,served,"
+        + "balked,reneged,started,waiting_end,charging_end,interarrival_sum_min,mean_interarrival_min";
+
+    record EV(int id, double arrival, int category, double initialSOC, double targetSOC,
+              double patience, double preference) {
+        double deadline() { return arrival + patience; }
+        double energy() { return BATTERY[category] * (targetSOC - initialSOC); }
+        double power(double ratedPower) { return Math.min(ratedPower, EV_LIMIT[category]); }
+    }
+
+    enum EventType { COMPLETE, EXPIRE, ARRIVE }
+
+    record Event(double time, EventType kind, EV ev, int charger) implements Comparable<Event> {
+        public int compareTo(Event other) {
+            int order = Double.compare(time, other.time);
+            if (order != 0) return order;
+            order = kind.compareTo(other.kind);
+            return order == 0 ? Integer.compare(ev.id, other.ev.id) : order;
+        }
+    }
+
+    static final class Charger {
+        final int type;
+        final double ratedPower;
+        EV ev;
+
+        Charger(int type, double ratedPower) {
+            this.type = type;
+            this.ratedPower = ratedPower;
+        }
+
+        boolean free() { return ev == null; }
+    }
+
+    static final class Model {
+        final int capacity;
+        final boolean alternative;
+        final java.util.List<Charger> chargers = new java.util.ArrayList<>();
+        final java.util.ArrayDeque<EV> shared = new java.util.ArrayDeque<>();
+        final java.util.List<java.util.ArrayDeque<EV>> lanes =
+            java.util.List.of(new java.util.ArrayDeque<>(), new java.util.ArrayDeque<>());
+        final java.util.PriorityQueue<Event> events = new java.util.PriorityQueue<>();
+        final double[] busyMinutes = new double[2];
+        final int[] chargerCount;
+        double time, queueArea, energy, completedEnergy, waitSum, firstArrival, lastArrival;
+        int arrivals, balked, reneged, started, served, maxQueue;
+
+        Model(boolean alternative, int capacity, java.util.List<EV> demand) {
+            this(alternative, capacity, demand, POWER[AC], POWER[DC]);
+        }
+
+        Model(boolean alternative, int capacity, java.util.List<EV> demand, double acPower, double dcPower) {
+            if (capacity < 0) throw new IllegalArgumentException("Queue capacity must be nonnegative");
+            if (!(acPower > 0 && dcPower > 0 && Double.isFinite(acPower) && Double.isFinite(dcPower))) {
+                throw new IllegalArgumentException("Charger powers must be positive and finite");
+            }
+            this.alternative = alternative;
+            this.capacity = capacity;
+            chargerCount = alternative ? new int[]{2, 4} : new int[]{4, 2};
+            for (int type = AC; type <= DC; type++) {
+                for (int i = 0; i < chargerCount[type]; i++) {
+                    chargers.add(new Charger(type, type == AC ? acPower : dcPower));
+                }
+            }
+            for (EV ev : demand) events.add(new Event(ev.arrival, EventType.ARRIVE, ev, -1));
+        }
+
+        int waiting() { return shared.size() + lanes.get(AC).size() + lanes.get(DC).size(); }
+
+        int busy() {
+            int count = 0;
+            for (Charger charger : chargers) if (!charger.free()) count++;
+            return count;
+        }
+
+        int idleCharger(int type) {
+            for (int i = 0; i < chargers.size(); i++) {
+                Charger charger = chargers.get(i);
+                if (charger.type == type && charger.free()) return i;
+            }
+            return -1;
+        }
+
+        int preferredType(EV ev) { return ev.preference < DC_PREFERENCE[ev.category] ? DC : AC; }
+
+        int availableCharger(EV ev) {
+            int preferred = preferredType(ev);
+            int charger = idleCharger(preferred);
+            return charger >= 0 ? charger : idleCharger(1 - preferred);
+        }
+
+        void advance(double limit) {
+            if (limit < time || limit > HORIZON) throw new IllegalArgumentException("Invalid observation time");
+            while (!events.isEmpty() && events.peek().time <= limit) {
+                Event event = events.poll();
+                integrate(event.time);
+                switch (event.kind) {
+                    case ARRIVE -> arrive(event.ev);
+                    case EXPIRE -> expire(event.ev);
+                    case COMPLETE -> finish(event.charger);
+                }
+                if (arrivals != balked + reneged + waiting() + started || started != served + busy()
+                        || waiting() > capacity) {
+                    throw new IllegalStateException("Station accounting failed at minute " + time);
+                }
+            }
+            integrate(limit);
+        }
+
+        void integrate(double until) {
+            double elapsed = until - time;
+            queueArea += waiting() * elapsed;
+            for (Charger charger : chargers) {
+                if (!charger.free()) {
+                    busyMinutes[charger.type] += elapsed;
+                    energy += charger.ev.power(charger.ratedPower) * elapsed / 60;
+                }
+            }
+            time = until;
+        }
+
+        void arrive(EV ev) {
+            if (arrivals++ == 0) firstArrival = time;
+            lastArrival = time;
+            int charger = availableCharger(ev);
+            if (charger >= 0) {
+                start(ev, charger);
+            } else if (waiting() >= capacity) {
+                balked++;
+            } else {
+                if (alternative) {
+                    // Commit to one lane. Its vehicles cannot use the other lane's chargers.
+                    int lane = lanes.get(AC).size() <= lanes.get(DC).size() ? AC : DC;
+                    lanes.get(lane).addLast(ev);
+                } else {
+                    shared.addLast(ev);
+                }
+                maxQueue = Math.max(maxQueue, waiting());
+                events.add(new Event(ev.deadline(), EventType.EXPIRE, ev, -1));
+            }
+        }
+
+        void start(EV ev, int index) {
+            Charger charger = chargers.get(index);
+            charger.ev = ev;
+            started++;
+            waitSum += time - ev.arrival;
+            double duration = 60 * ev.energy() / ev.power(charger.ratedPower);
+            events.add(new Event(time + duration, EventType.COMPLETE, ev, index));
+        }
+
+        void expire(EV ev) {
+            if (shared.remove(ev) || lanes.get(AC).remove(ev) || lanes.get(DC).remove(ev)) reneged++;
+        }
+
+        void finish(int index) {
+            Charger charger = chargers.get(index);
+            completedEnergy += charger.ev.energy();
+            charger.ev = null;
+            served++;
+            EV next = (alternative ? lanes.get(charger.type) : shared).pollFirst();
+            if (next != null) start(next, index);
+        }
+
+        double[] metrics() {
+            double gaps = arrivals > 1 ? lastArrival - firstArrival : 0;
+            return new double[]{
+                ratio(waitSum, started), 100 * ratio(busyMinutes[AC], chargerCount[AC] * time),
+                100 * ratio(busyMinutes[DC], chargerCount[DC] * time), 100 * ratio(balked, arrivals),
+                100 * ratio(reneged, arrivals), energy, completedEnergy, ratio(queueArea, time),
+                maxQueue, arrivals, served, balked, reneged, started, waiting(), busy(), gaps,
+                ratio(gaps, arrivals - 1)
+            };
+        }
+
+        String summary() {
+            double[] output = metrics();
+            return String.format(java.util.Locale.ROOT,
+                "Arrived %d   Served %d   Balked %d   Reneged %d%n"
+                + "Waiting %d   Charging %d   Peak queue %d%n"
+                + "AC lane %d   DC lane %d   Shared lane %d%n"
+                + "Mean wait %.2f min   Mean queue %.2f EV%n"
+                + "AC utilization %.1f%%   DC utilization %.1f%%%n"
+                + "Balking %.1f%%   Reneging %.1f%%%n"
+                + "Delivered %.1f kWh   Completed sessions %.1f kWh%n"
+                + "Interarrival sum %.2f min   Mean gap %.2f min",
+                arrivals, served, balked, reneged, waiting(), busy(), maxQueue,
+                lanes.get(AC).size(), lanes.get(DC).size(), shared.size(),
+                output[0], output[7], output[1], output[2], output[3], output[4],
+                output[5], output[6], output[16], output[17]);
+        }
+    }
+
+    static double ratio(double numerator, double denominator) {
+        return denominator > 0 ? numerator / denominator : 0;
+    }
+
+    static double triangular(java.util.Random rng, double min, double mode, double max) {
+        double u = rng.nextDouble();
+        return u < (mode - min) / (max - min)
+            ? min + Math.sqrt(u * (max - min) * (mode - min))
+            : max - Math.sqrt((1 - u) * (max - min) * (max - mode));
+    }
+
+    static java.util.List<EV> generate(long seed) {
+        java.util.Random arrivals = new java.util.Random(seed);
+        java.util.Random attributes = new java.util.Random(seed ^ 0x6A09E667F3BCC909L);
+        java.util.List<EV> demand = new java.util.ArrayList<>();
+        for (int day = 0; day < 3; day++) {
+            double total = triangular(arrivals, 150, 200, 250);
+            for (int hour = 0; hour < 24; hour++) {
+                boolean peak = (hour >= 7 && hour < 10) || (hour >= 17 && hour < 20);
+                double rate = total * (peak ? 2 : 1) / (30 * 60);
+                double time = 0;
+                while ((time += -Math.log1p(-arrivals.nextDouble()) / rate) < 60) {
+                    double categoryDraw = attributes.nextDouble();
+                    int category = categoryDraw < .35 ? 0 : categoryDraw < .80 ? 1 : 2;
+                    double socDraw = attributes.nextDouble();
+                    double initial = socDraw < SOC_THRESHOLDS[category][0] ? .05
+                        : socDraw < SOC_THRESHOLDS[category][1] ? .40 : .55;
+                    demand.add(new EV(demand.size() + 1, day * 1440 + hour * 60 + time, category,
+                        initial, triangular(attributes, .80, .90, 1), triangular(attributes, 5, 15, 30),
+                        attributes.nextDouble()));
+                }
+            }
+        }
+        return demand;
+    }
+
+    static String csvRow(long seed, String design, double[] metrics) {
+        StringBuilder row = new StringBuilder().append(seed).append(',').append(design);
+        for (double metric : metrics) row.append(',').append(metric);
+        return row.toString();
+    }
+
+    public static void main(String[] args) {
+        int replications = args.length > 0 ? Integer.parseInt(args[0]) : 50;
+        int queueCapacity = args.length > 1 ? Integer.parseInt(args[1]) : 10;
+        double acPower = args.length > 2 ? Double.parseDouble(args[2]) : POWER[AC];
+        double dcPower = args.length > 3 ? Double.parseDouble(args[3]) : POWER[DC];
+        if (replications < 2) throw new IllegalArgumentException("At least two paired replications are required");
+        System.out.println("seed,design," + HEADERS);
+        // Mix sequential replication indices before seeding java.util.Random.
+        java.util.Random seeds = new java.util.Random(3081);
+        for (int i = 0; i < replications; i++) {
+            long seed = seeds.nextLong();
+            java.util.List<EV> demand = generate(seed);
+            for (boolean alternative : new boolean[]{false, true}) {
+                Model model = new Model(alternative, queueCapacity, demand, acPower, dcPower);
+                model.advance(HORIZON);
+                System.out.println(csvRow(seed, alternative ? "Alternative" : "Base", model.metrics()));
+            }
+        }
+    }
+}
+
+var demand = StationStudy.generate(studySeed);
+var base = new StationStudy.Model(false, queueCapacity, demand, acPower, dcPower);
+var alternative = new StationStudy.Model(true, queueCapacity, demand, acPower, dcPower);
+studyTick = minute -> {
+    base.advance(minute);
+    alternative.advance(minute);
+    baseResults = base.summary();
+    alternativeResults = alternative.summary();
+    if (minute == StationStudy.HORIZON) {
+        traceln("seed,design," + StationStudy.HEADERS);
+        traceln(StationStudy.csvRow(studySeed, "Base", base.metrics()));
+        traceln(StationStudy.csvRow(studySeed, "Alternative", alternative.metrics()));
+    }
+};
+studyTick.accept(0.0);]]></Body>
+				</Function></Functions>
+
+			<Presentation>
+				<Level>
+					<Id>1795716024149</Id>
+					<Name><![CDATA[level]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+
+			<Presentation><Text>
+					<Id>1796600000009</Id>
+					<Name><![CDATA[studyTitle]]></Name>
+					<X>35</X><Y>30</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[EV charging station | 72-hour study]]></Text>
+					
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>28</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text><Text>
+					<Id>1796600000010</Id>
+					<Name><![CDATA[clock]]></Name>
+					<X>35</X><Y>84</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[]]></Text>
+					<TextCode><![CDATA[String.format("Hour %.1f / 72   |   Waiting spaces %d   |   AC %.1f kW   |   DC %.1f kW", Math.min(72, time(HOUR)), queueCapacity, acPower, dcPower)]]></TextCode>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>14</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text><Text>
+					<Id>1796600000011</Id>
+					<Name><![CDATA[baseTitle]]></Name>
+					<X>35</X><Y>144</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[Base | 4 AC, 2 DC]]></Text>
+					
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>20</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text><Text>
+					<Id>1796600000012</Id>
+					<Name><![CDATA[basePolicy]]></Name>
+					<X>35</X><Y>179</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[One shared FIFO queue]]></Text>
+					
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>14</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text><Text>
+					<Id>1796600000013</Id>
+					<Name><![CDATA[baseOutput]]></Name>
+					<X>35</X><Y>226</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[]]></Text>
+					<TextCode><![CDATA[baseResults]]></TextCode>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>15</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text><Text>
+					<Id>1796600000014</Id>
+					<Name><![CDATA[alternativeTitle]]></Name>
+					<X>520</X><Y>144</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[Alternative | 2 AC, 4 DC]]></Text>
+					
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>20</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text><Text>
+					<Id>1796600000015</Id>
+					<Name><![CDATA[alternativePolicy]]></Name>
+					<X>520</X><Y>179</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[Separate AC and DC FIFO queues]]></Text>
+					
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>14</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text><Text>
+					<Id>1796600000016</Id>
+					<Name><![CDATA[alternativeOutput]]></Name>
+					<X>520</X><Y>226</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[]]></Text>
+					<TextCode><![CDATA[alternativeResults]]></TextCode>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>15</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text></Presentation>
+
+				</Level>
+			</Presentation>
+
+		</ActiveObjectClass>
+		<!--   =========   Active Object Class   ========  -->
+		
+		<!--   =========   Active Object Class   ========  -->
+		
+		<!--   =========   Active Object Class   ========  -->
+		
+	</ActiveObjectClasses>
+	<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
+	<MixedEquationsMethod>RK45_NEWTON</MixedEquationsMethod>
+	<AlgebraicEquationsMethod>MODIFIED_NEWTON</AlgebraicEquationsMethod>
+	<AbsoluteAccuracy>1.0E-5</AbsoluteAccuracy>
+	<FixedTimeStep>0.001</FixedTimeStep>
+	<RelativeAccuracy>1.0E-5</RelativeAccuracy>
+	<TimeAccuracy>1.0E-5</TimeAccuracy>
+	<Frame>
+		<Id>1795716024143</Id>
+		<Width>1000</Width>
+		<Height>600</Height>
+	</Frame>
+	<Database>
+		<Id>1795716024142</Id>
+		<Logging>false</Logging>
+		<AutoExport>false</AutoExport>
+		<ShutdownCompact>false</ShutdownCompact>
+		<ImportSettings>
+		</ImportSettings>
+		<ExportSettings>
+		</ExportSettings>
+	</Database>
+
+	<Experiments>
+		<!--   =========   Simulation Experiment   ========  -->
+		<SimulationExperiment ActiveObjectClassId="1795716024145">
+			<Id>1795716024151</Id>
+			<Name><![CDATA[Simulation]]></Name>
+			<CommandLineArguments/>
+			<MaximumMemory>1024</MaximumMemory>
+			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+			<SeedValue>1</SeedValue>
+			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+			<VmArgs/>
+			<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+
+			<Presentation>
+				<Text>
+					<Id>1795716024153</Id>
+					<Name><![CDATA[text]]></Name>
+					<X>50</X><Y>30</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-12490271</Color>
+					<Text><![CDATA[EVCS]]></Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>24</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+			</Presentation>
+
+			<Parameters><Parameter><ParameterName><![CDATA[studySeed]]></ParameterName></Parameter><Parameter><ParameterName><![CDATA[queueCapacity]]></ParameterName></Parameter><Parameter><ParameterName><![CDATA[acPower]]></ParameterName></Parameter><Parameter><ParameterName><![CDATA[dcPower]]></ParameterName></Parameter></Parameters>
+			<PresentationProperties>
+				<EnableZoomAndPanning>true</EnableZoomAndPanning>
+				<ExecutionMode><![CDATA[virtualTime]]></ExecutionMode>
+				<Title><![CDATA[EVCS | 72-hour study]]></Title>
+				<EnableDeveloperPanel>true</EnableDeveloperPanel>
+				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+				<RealTimeScale>0.05</RealTimeScale>
+			</PresentationProperties>
+			<ModelTimeProperties>
+				<StopOption><![CDATA[Stop at specified time]]></StopOption>
+				<InitialDate><![CDATA[1795651200000]]></InitialDate>
+				<InitialTime><![CDATA[0.0]]></InitialTime>
+				<FinalDate><![CDATA[1795910401000]]></FinalDate>
+				<FinalTime><![CDATA[4320.016666666666]]></FinalTime>
+			</ModelTimeProperties>
+			<BypassInitialScreen>true</BypassInitialScreen>
+		</SimulationExperiment>	
+	</Experiments>
+
+</Model>
+<ConvertersApplied>
+	<Uuid>9f7858c9-b2c8-4ead-9244-fd08833f642b</Uuid>
+	<Uuid>404652e6-561a-404c-aab2-ab7415f40ef5</Uuid>
+	<Uuid>6fd6cd57-6dfe-4fc6-be0b-c74065351957</Uuid>
+	<Uuid>3325dc48-3ad4-41e3-836f-dfd0e98fe1ed</Uuid>
+	<Uuid>bb27038a-0f3a-48bb-b235-4a44066a14aa</Uuid>
+	<Uuid>3f69ef3d-706e-41a6-8af0-11658c5eef68</Uuid>
+	<Uuid>3f6fe405-e047-4304-91d6-6eee206d1106</Uuid>
+	<Uuid>820d2b51-5b4a-48e7-b0b6-e46418e3c0f2</Uuid>
+	<Uuid>630818fa-8975-4b70-976f-03180dce01db</Uuid>
+	<Uuid>7c7e471c-004e-495e-a4ad-d840620ab38e</Uuid>
+	<Uuid>3e38ff63-1f70-4ec0-b42c-e879b146785d</Uuid>
+	<Uuid>b1eb86e4-14b3-405c-8257-56b80f1b485d</Uuid>
+	<Uuid>d55f9fb6-86bb-45ea-9db1-79cecfa0ce91</Uuid>
+	<Uuid>ab77aafd-8f02-4354-b789-928d45b1f73c</Uuid>
+	<Uuid>e4f14fd7-1c4a-42e9-b91d-db2415f475db</Uuid>
+	<Uuid>6d208120-6c7a-45a6-b411-402f18890d9b</Uuid>
+	<Uuid>1816cdd0-177c-4973-9e88-dd8b95318556</Uuid>
+	<Uuid>5c23f62f-06dc-46ad-8ead-688ec434e3e5</Uuid>
+	<Uuid>5c7d7990-3f35-41eb-ae16-d0c16098acc6</Uuid>
+	<Uuid>02a16c52-a834-4f30-b6af-a6aee51a294e</Uuid>
+	<Uuid>f0988929-2718-4984-a1b6-c1f2ce152f1f</Uuid>
+	<Uuid>1c9d9cfe-ea2b-43f9-8f62-dc31d8ed3ae1</Uuid>
+	<Uuid>34cb742a-8ba4-47a7-87e6-f2685fe69e97</Uuid>
+	<Uuid>4fe10751-c399-4752-94b7-30113ad45070</Uuid>
+	<Uuid>c13fe5ac-6466-446e-886a-12df1431b1eb</Uuid>
+	<Uuid>714f9ca2-426e-4bff-8569-2d18f58fdcf8</Uuid>
+	<Uuid>045aeb5f-1087-4ac7-9702-a49404e7f7e8</Uuid>
+	<Uuid>840e9a0a-de98-4b7d-a172-f9bbda2d6b98</Uuid>
+	<Uuid>e342358b-75ed-4812-9376-6043fb6cb473</Uuid>
+	<Uuid>f3d5ccdc-1bb3-466f-871d-f6b92a26cbb4</Uuid>
+	<Uuid>59acb6fb-561c-4038-b722-a596a748b3c7</Uuid>
+	<Uuid>be7e6726-05c0-4228-821d-a8df91aeb5bc</Uuid>
+	<Uuid>df4a6a60-9ce8-4c6c-91c0-ad5a5d732259</Uuid>
+	<Uuid>47491eb9-4606-42bd-8399-125a2b95fded</Uuid>
+	<Uuid>9b2d1306-5d19-439a-8f2c-b144dd7e22fa</Uuid>
+	<Uuid>ef421152-8732-4f97-9acb-c8e9a6890d5e</Uuid>
+	<Uuid>d48f8080-25b1-44f5-8322-7bf2712ff974</Uuid>
+	<Uuid>6c4de826-daad-4cd4-b703-51dfe803e822</Uuid>
+	<Uuid>01af22d6-6889-4e98-a3df-e6eddc40fc92</Uuid>
+	<Uuid>ea3b3dbe-cca2-4bde-957b-feaef7e18789</Uuid>
+	<Uuid>e737c8c6-b526-4f88-b89e-554e205b0614</Uuid>
+	<Uuid>efd24e87-d7f7-425f-9cb0-3ee17c7b2116</Uuid>
+	<Uuid>a62607e6-047e-4910-a1ec-5426bf9283b5</Uuid>
+	<Uuid>64dceb5b-de05-47c7-8e40-e9b293e80d75</Uuid>
+	<Uuid>8d51c652-6aee-4de8-ba03-47b289a13ec5</Uuid>
+	<Uuid>51d7b5ce-5664-4750-b1a0-fabcdc31e49a</Uuid>
+	<Uuid>6522e3af-aa9e-421c-b667-e11db73cd8ca</Uuid>
+	<Uuid>9ac073a0-7abf-4dff-826f-9c44d4780590</Uuid>
+	<Uuid>2da9c21c-adc7-405a-a36e-46fbd9dfcd42</Uuid>
+	<Uuid>fe4d1053-9c84-4221-bac7-cb489a7064ff</Uuid>
+	<Uuid>1f005f88-e6d7-4bdc-81fa-3acf4c89cf64</Uuid>
+	<Uuid>42dc5a7c-d7b1-4653-92b9-9359b46cc2d4</Uuid>
+	<Uuid>e25721a9-34f9-479c-a4c3-31f5ec9e117d</Uuid>
+	<Uuid>506d1de3-06df-4131-9e88-e43f1768e3d8</Uuid>
+	<Uuid>e6625695-25a2-43d0-9056-1e9a1a594b1e</Uuid>
+	<Uuid>91990287-4edf-4e38-aa6c-66d0e906807b</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95312234</Uuid>
+	<Uuid>1737c8c6-b526-4dd8-589e-ee4e205b06f4</Uuid>
+	<Uuid>6a43bef6-8b70-4253-a828-82c3ab399655</Uuid>
+	<Uuid>0a27038a-0f3a-48bb-b235-4a44066a1402</Uuid>
+	<Uuid>0a9ec2c3-5e18-4c0a-a183-fd86d9d9a08b</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95313334</Uuid>
+	<Uuid>92afa9c7-cb47-45df-8559-1b947cbeacee</Uuid>
+	<Uuid>896f4ff2-c039-43e1-8c65-183592ba63e2</Uuid>
+	<Uuid>eada5e9c-56b7-4492-b3b1-03f1eb36a209</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95313335</Uuid>
+	<Uuid>5b8ebeed-6b58-4c3a-8d5f-0958b1a90ce6</Uuid>
+	<Uuid>c39ae7a6-edcf-4673-923a-96829a5df80c</Uuid>
+	<Uuid>af233c46-2e37-4dd0-a79f-cc6184140b1c</Uuid>
+	<Uuid>53a0a65d-9a11-4cd9-8e3a-c6852af4d6e3</Uuid>
+	<Uuid>01593659-ae66-4c89-b2b6-9a95d1c1f509</Uuid>
+</ConvertersApplied>
+</AnyLogicWorkspace>

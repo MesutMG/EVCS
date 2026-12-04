@@ -44,7 +44,8 @@
 		<ActiveObjectClass>
 			<Id>1795716024145</Id>
 			<Name><![CDATA[Main]]></Name>
-			<StartupCode><![CDATA[trafficLight.turnOff();]]></StartupCode>
+			<StartupCode><![CDATA[trafficLight.turnOff();
+openDispatchIfAvailable();]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1795716024148</Id>
@@ -155,8 +156,7 @@
 				<PresentationFlag>true</PresentationFlag>
 				<ShowLabel>true</ShowLabel>
 				<Type>STOP_LINES</Type>
-				<Junction>1796235168463</Junction>
-				<Line>1796235201231</Line>
+				<Line>1796367572887</Line>
 				<Duration Class="CodeValue">
 					<Code><![CDATA[100000000]]></Code>
 				</Duration>
@@ -164,6 +164,66 @@
 				<State>RED</State>
 			</TrafficLight>
 			<Variables>
+				<Variable Class="PlainVariable">
+					<Id>1796400000600</Id>
+					<Name><![CDATA[stationArrivals]]></Name>
+					<X>960</X><Y>650</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[long]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796400000601</Id>
+					<Name><![CDATA[balkedEVs]]></Name>
+					<X>960</X><Y>680</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[long]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796400000602</Id>
+					<Name><![CDATA[renegedEVs]]></Name>
+					<X>960</X><Y>710</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[long]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796400000603</Id>
+					<Name><![CDATA[chargerAssignmentPending]]></Name>
+					<X>960</X><Y>740</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[boolean]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[false]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
 				<Variable Class="PlainVariable">
 					<Id>1796050223681</Id>
 					<Name><![CDATA[dailyN]]></Name>
@@ -182,7 +242,7 @@
 				<Variable Class="PlainVariable">
 					<Id>1796050223688</Id>
 					<Name><![CDATA[w]]></Name>
-					<X>120</X><Y>810</Y>
+					<X>120</X><Y>790</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -295,7 +355,7 @@
 				<Connector>
 					<Id>1796149455455</Id>
 					<Name><![CDATA[connector3]]></Name>
-					<X>260</X><Y>960</Y>
+					<X>270</X><Y>960</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -323,7 +383,7 @@
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>0</X><Y>90</Y></Point>
-						<Point><X>60</X><Y>90</Y></Point>
+						<Point><X>50</X><Y>90</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -362,7 +422,7 @@
 				<Connector>
 					<Id>1796157296724</Id>
 					<Name><![CDATA[connector4]]></Name>
-					<X>0</X><Y>0</Y>
+					<X>330</X><Y>950</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -388,42 +448,8 @@
 						<ItemName><![CDATA[outT]]></ItemName>
 					</TargetConnectableItemReference>
 					<Points>
-						<Point><X>330</X><Y>950</Y></Point>
-						<Point><X>270</X><Y>950</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1796158169464</Id>
-					<Name><![CDATA[connector12]]></Name>
-					<X>160</X><Y>940</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[queue]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[Queue]]></ClassName>
-						<ItemName><![CDATA[outPreempted]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[returnBalked]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
-						<ClassName><![CDATA[CarMoveTo]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>-80</Y></Point>
-						<Point><X>60</X><Y>-80</Y></Point>
+						<Point><X>-50</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -462,7 +488,7 @@
 				<Connector>
 					<Id>1796234088547</Id>
 					<Name><![CDATA[connector10]]></Name>
-					<X>0</X><Y>0</Y>
+					<X>400</X><Y>1050</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -488,82 +514,14 @@
 						<ItemName><![CDATA[out]]></ItemName>
 					</TargetConnectableItemReference>
 					<Points>
-						<Point><X>390</X><Y>1050</Y></Point>
-						<Point><X>360</X><Y>1050</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1796236959194</Id>
-					<Name><![CDATA[connector]]></Name>
-					<X>-110</X><Y>950</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[carSource]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
-						<ClassName><![CDATA[CarSource]]></ClassName>
-						<ItemName><![CDATA[out]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[balkOnArrival]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[SelectOutput]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>60</X><Y>0</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1796400000103</Id>
-					<Name><![CDATA[approachEntry]]></Name>
-					<X>-40</X><Y>960</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[balkOnArrival]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[SelectOutput]]></ClassName>
-						<ItemName><![CDATA[outF]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[carMoveToEntry]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
-						<ClassName><![CDATA[CarMoveTo]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>15</Y></Point>
-						<Point><X>60</X><Y>15</Y></Point>
-						<Point><X>60</X><Y>-10</Y></Point>
+						<Point><X>-40</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796400000104</Id>
 					<Name><![CDATA[balkAtEntry]]></Name>
-					<X>-30</X><Y>950</Y>
+					<X>-30</X><Y>960</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -590,9 +548,9 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>-110</Y></Point>
-						<Point><X>250</X><Y>-110</Y></Point>
-						<Point><X>250</X><Y>-90</Y></Point>
+						<Point><X>10</X><Y>0</Y></Point>
+						<Point><X>10</X><Y>-100</Y></Point>
+						<Point><X>60</X><Y>-100</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -629,42 +587,9 @@
 					</Points>
 				</Connector>
 				<Connector>
-					<Id>1796300197557</Id>
-					<Name><![CDATA[connector17]]></Name>
-					<X>100</X><Y>1010</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[waitStart]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[TimeMeasureStart]]></ClassName>
-						<ItemName><![CDATA[out]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[queue]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[Queue]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>30</X><Y>-60</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
 					<Id>1796300232105</Id>
 					<Name><![CDATA[connector1]]></Name>
-					<X>250</X><Y>950</Y>
+					<X>260</X><Y>950</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -691,13 +616,16 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-10</X><Y>0</Y></Point>
+						<Point><X>-10</X><Y>60</Y></Point>
+						<Point><X>-20</X><Y>60</Y></Point>
 						<Point><X>-20</X><Y>60</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796300232107</Id>
 					<Name><![CDATA[connector18]]></Name>
-					<X>220</X><Y>1010</Y>
+					<X>230</X><Y>1010</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -724,13 +652,15 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-10</X><Y>0</Y></Point>
 						<Point><X>-10</X><Y>-60</Y></Point>
+						<Point><X>-20</X><Y>-60</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796300279056</Id>
 					<Name><![CDATA[connector5]]></Name>
-					<X>460</X><Y>950</Y>
+					<X>470</X><Y>950</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -757,13 +687,14 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>10</X><Y>-80</Y></Point>
+						<Point><X>-10</X><Y>0</Y></Point>
+						<Point><X>-10</X><Y>-80</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796300279058</Id>
 					<Name><![CDATA[connector19]]></Name>
-					<X>460</X><Y>870</Y>
+					<X>450</X><Y>870</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -790,7 +721,8 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-20</X><Y>80</Y></Point>
+						<Point><X>0</X><Y>80</Y></Point>
+						<Point><X>-10</X><Y>80</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -804,11 +736,11 @@
 					<SourceEmbeddedObjectReference>
 						<PackageName><![CDATA[evcs]]></PackageName>
 						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[carMoveTo]]></ItemName>
+						<ItemName><![CDATA[releaseCharger]]></ItemName>
 					</SourceEmbeddedObjectReference>
 					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
-						<ClassName><![CDATA[CarMoveTo]]></ClassName>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[Release]]></ClassName>
 						<ItemName><![CDATA[in]]></ItemName>
 					</SourceConnectableItemReference>
 					<TargetEmbeddedObjectReference>
@@ -825,8 +757,7 @@
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>-30</X><Y>0</Y></Point>
 						<Point><X>-30</X><Y>-50</Y></Point>
-						<Point><X>-70</X><Y>-50</Y></Point>
-						<Point><X>-110</X><Y>-50</Y></Point>
+						<Point><X>-100</X><Y>-50</Y></Point>
 						<Point><X>-100</X><Y>-130</Y></Point>
 					</Points>
 				</Connector>
@@ -860,13 +791,14 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-20</X><Y>80</Y></Point>
+						<Point><X>0</X><Y>80</Y></Point>
+						<Point><X>-10</X><Y>80</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796300342210</Id>
 					<Name><![CDATA[connector9]]></Name>
-					<X>450</X><Y>1050</Y>
+					<X>470</X><Y>1050</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -893,13 +825,14 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>70</Y></Point>
+						<Point><X>-10</X><Y>0</Y></Point>
+						<Point><X>-10</X><Y>70</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796300342212</Id>
 					<Name><![CDATA[connector21]]></Name>
-					<X>440</X><Y>1120</Y>
+					<X>450</X><Y>1120</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -926,6 +859,7 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>-70</Y></Point>
 						<Point><X>-10</X><Y>-70</Y></Point>
 					</Points>
 				</Connector>
@@ -940,11 +874,11 @@
 					<SourceEmbeddedObjectReference>
 						<PackageName><![CDATA[evcs]]></PackageName>
 						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[carMoveTo]]></ItemName>
+						<ItemName><![CDATA[releaseCharger]]></ItemName>
 					</SourceEmbeddedObjectReference>
 					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
-						<ClassName><![CDATA[CarMoveTo]]></ClassName>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[Release]]></ClassName>
 						<ItemName><![CDATA[in]]></ItemName>
 					</SourceConnectableItemReference>
 					<TargetEmbeddedObjectReference>
@@ -961,15 +895,15 @@
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>-30</X><Y>0</Y></Point>
 						<Point><X>-30</X><Y>50</Y></Point>
-						<Point><X>-80</X><Y>50</Y></Point>
-						<Point><X>-120</X><Y>50</Y></Point>
-						<Point><X>-120</X><Y>120</Y></Point>
+						<Point><X>-90</X><Y>50</Y></Point>
+						<Point><X>-100</X><Y>50</Y></Point>
+						<Point><X>-100</X><Y>120</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796300361820</Id>
 					<Name><![CDATA[connector22]]></Name>
-					<X>500</X><Y>1120</Y>
+					<X>520</X><Y>1120</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -996,13 +930,47 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>-70</Y></Point>
 						<Point><X>-10</X><Y>-70</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796310984618</Id>
 					<Name><![CDATA[connector2]]></Name>
-					<X>830</X><Y>1000</Y>
+					<X>740</X><Y>1000</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[carMoveToExit]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarMoveTo]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[releaseCharger]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[Release]]></ClassName>
+						<ItemName><![CDATA[out]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-70</X><Y>0</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796400000606</Id>
+					<Name><![CDATA[connectorExit]]></Name>
+					<X>870</X><Y>1000</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1020,40 +988,7 @@
 					<TargetEmbeddedObjectReference>
 						<PackageName><![CDATA[evcs]]></PackageName>
 						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[releaseCharger]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[Release]]></ClassName>
-						<ItemName><![CDATA[out]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-80</X><Y>0</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1796310984620</Id>
-					<Name><![CDATA[connector13]]></Name>
-					<X>0</X><Y>0</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[releaseCharger]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[Release]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[carMoveTo]]></ItemName>
+						<ItemName><![CDATA[carMoveToExit]]></ItemName>
 					</TargetEmbeddedObjectReference>
 					<TargetConnectableItemReference>
 						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
@@ -1061,8 +996,8 @@
 						<ItemName><![CDATA[out]]></ItemName>
 					</TargetConnectableItemReference>
 					<Points>
-						<Point><X>710</X><Y>1000</Y></Point>
-						<Point><X>670</X><Y>1000</Y></Point>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-90</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -1095,48 +1030,14 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>-40</Y></Point>
-						<Point><X>-70</X><Y>-40</Y></Point>
-						<Point><X>-70</X><Y>-70</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1796370000008</Id>
-					<Name><![CDATA[entryToWait]]></Name>
-					<X>90</X><Y>960</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[entryExpired]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[SelectOutput]]></ClassName>
-						<ItemName><![CDATA[outF]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[evcs]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[waitStart]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[TimeMeasureStart]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>50</Y></Point>
+						<Point><X>0</X><Y>-150</Y></Point>
+						<Point><X>30</X><Y>-150</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796369498483</Id>
 					<Name><![CDATA[connector16]]></Name>
-					<X>190</X><Y>810</Y>
+					<X>290</X><Y>790</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1163,13 +1064,13 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-60</X><Y>60</Y></Point>
+						<Point><X>-60</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
 					<Id>1796400000005</Id>
 					<Name><![CDATA[balkedExit]]></Name>
-					<X>310</X><Y>860</Y>
+					<X>120</X><Y>860</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1202,7 +1103,7 @@
 				<Connector>
 					<Id>1796369505055</Id>
 					<Name><![CDATA[connector23]]></Name>
-					<X>90</X><Y>870</Y>
+					<X>190</X><Y>790</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1229,7 +1130,250 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>10</X><Y>80</Y></Point>
+						<Point><X>-30</X><Y>0</Y></Point>
+						<Point><X>-30</X><Y>80</Y></Point>
+						<Point><X>-80</X><Y>80</Y></Point>
+						<Point><X>-80</X><Y>160</Y></Point>
+						<Point><X>-90</X><Y>160</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796371195224</Id>
+					<Name><![CDATA[connector]]></Name>
+					<X>-200</X><Y>950</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[carSource]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarSource]]></ClassName>
+						<ItemName><![CDATA[out]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[autobahnDecide]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>60</X><Y>0</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796371195226</Id>
+					<Name><![CDATA[connector24]]></Name>
+					<X>-130</X><Y>960</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[autobahnDecide]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[outF]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[balkOnArrival]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>80</X><Y>0</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796371223571</Id>
+					<Name><![CDATA[connector25]]></Name>
+					<X>-120</X><Y>950</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[autobahnDecide]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[outT]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[carMoveTo1]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarMoveTo]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>10</X><Y>0</Y></Point>
+						<Point><X>10</X><Y>-130</Y></Point>
+						<Point><X>20</X><Y>-130</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796371363802</Id>
+					<Name><![CDATA[connector27]]></Name>
+					<X>-10</X><Y>820</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[carDispose1]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarDispose]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[carMoveTo1]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarMoveTo]]></ClassName>
+						<ItemName><![CDATA[out]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-50</X><Y>0</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796375469453</Id>
+					<Name><![CDATA[connector12]]></Name>
+					<X>-40</X><Y>970</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[balkOnArrival]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[outF]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[waitStart]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[TimeMeasureStart]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>40</Y></Point>
+						<Point><X>20</X><Y>40</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796375657591</Id>
+					<Name><![CDATA[connector13]]></Name>
+					<X>-10</X><Y>1010</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[waitStart]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[TimeMeasureStart]]></ClassName>
+						<ItemName><![CDATA[out]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[carMoveToEntry]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarMoveTo]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>20</X><Y>0</Y></Point>
+						<Point><X>20</X><Y>-60</Y></Point>
+						<Point><X>30</X><Y>-60</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796375755020</Id>
+					<Name><![CDATA[connector17]]></Name>
+					<X>90</X><Y>960</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[entryExpired]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[outF]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[evcs]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[queue]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[Queue]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>30</Y></Point>
+						<Point><X>30</X><Y>30</Y></Point>
+						<Point><X>30</X><Y>-10</Y></Point>
+						<Point><X>40</X><Y>-10</Y></Point>
 					</Points>
 				</Connector>
 			</Connectors>
@@ -1272,7 +1416,7 @@ carSource.set_rate(dailyN * w[h], PER_MINUTE);]]></Action>
 				<Event>
 					<Id>1796370000002</Id>
 					<Name><![CDATA[checkEntryPatience]]></Name>
-					<X>400</X><Y>690</Y>
+					<X>400</X><Y>760</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1302,17 +1446,28 @@ carSource.set_rate(dailyN * w[h], PER_MINUTE);]]></Action>
 					<Action><![CDATA[double now = time(MINUTE);
 for (Agent car : new java.util.ArrayList<Agent>(carMoveToEntry.getCars())) {
     EV ev = (EV) car;
-    if (ev.patienceDeadline == 0 && ev.ext(com.anylogic.libraries.road.CarExtension.class).getSpeed(MPS) < 0.1) {
-        ev.patienceDeadline = now + ev.patience;
-    }
     if (ev.patienceDeadline > 0 && now >= ev.patienceDeadline) {
-        // Finish the entry movement through its normal exit before disposing the car.
+        // Hand off the expired car to the reneging route.
         carMoveToEntry.processBlock.stopDelay(ev);
     }
 }]]></Action>
 				</Event>
 			</Events>
 			<Functions>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[void]]></ReturnType>
+					<Id>1796400000500</Id>
+					<Name><![CDATA[openDispatchIfAvailable]]></Name>
+					<X>400</X><Y>735</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[if (!chargerAssignmentPending && freeCPCount() > 0) {
+    hold.unblock();
+}]]></Body>
+				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>VOID</ReturnModificator>
 					<ReturnType><![CDATA[void]]></ReturnType>
@@ -1330,22 +1485,6 @@ for (int i = 0; i < w.length; i++) {
     totalWeight += w[i];
 }
 for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
-				</Function>
-				<Function AccessType="default" StaticFunction="false">
-					<ReturnModificator>VOID</ReturnModificator>
-					<ReturnType><![CDATA[void]]></ReturnType>
-					<Id>1796400000500</Id>
-					<Name><![CDATA[updateEntrySignal]]></Name>
-					<X>400</X><Y>735</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Body><![CDATA[if (poolAC.idle() + poolDC.idle() == 0 && returnBalked.size() + returnReneged.size() == 0) {
-    trafficLight.turnOn();
-} else {
-    trafficLight.turnOff();
-}]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -1417,7 +1556,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
-					<Body><![CDATA[return carSource.count() - carDispose.count() - disposeBalked.count() - disposeReneged.count();]]></Body>
+					<Body><![CDATA[return stationArrivals - carDispose.count() - disposeBalked.count() - disposeReneged.count();]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -1456,14 +1595,11 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 					<Parameters>
 						<Parameter>
 							<Name><![CDATA[capacity]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[queueCapacity]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[maximumCapacity]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[false]]></Code>
+								<Code><![CDATA[true]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1493,9 +1629,6 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[enablePreemption]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[true]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
@@ -1506,7 +1639,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[qLs.get(0).changeLineLength(1);]]></Code>
+								<Code><![CDATA[openDispatchIfAvailable();]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1526,9 +1659,6 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitPreempted]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[qLs.get(0).changeLineLength(-1);]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRemove]]></Name>
@@ -1565,7 +1695,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 				<EmbeddedObject>
 					<Id>1796139749503</Id>
 					<Name><![CDATA[selectOutput]]></Name>
-					<X>240</X><Y>940</Y>
+					<X>250</X><Y>940</Y>
 					<Label><X>-25</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1591,7 +1721,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						<Parameter>
 							<Name><![CDATA[condition]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[poolAC.idle()>0]]></Code>
+								<Code><![CDATA[poolAC.idle() > 0]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1602,6 +1732,9 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[choiceIsVolatile]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
@@ -1641,7 +1774,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 				<EmbeddedObject>
 					<Id>1796400000101</Id>
 					<Name><![CDATA[balkOnArrival]]></Name>
-					<X>-60</X><Y>940</Y>
+					<X>-60</X><Y>950</Y>
 					<Label><X>-25</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1667,7 +1800,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						<Parameter>
 							<Name><![CDATA[condition]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[poolAC.idle() + poolDC.idle() == 0 && carMoveToEntry.size() + queue.size() >= queueCapacity]]></Code>
+								<Code><![CDATA[qLs.get(0).lineLength >= queueCapacity + freeCPCount() - (chargerAssignmentPending ? 1 : 0)]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1678,15 +1811,25 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[choiceIsVolatile]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[stationArrivals++;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitTrue]]></Name>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitFalse]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[agent.patienceDeadline = time(MINUTE) + agent.patience;
+qLs.get(0).changeLineLength(1);]]></Code>
+							</Value>
 						</Parameter>
 					</Parameters>
 					<ReplicationFlag>false</ReplicationFlag>
@@ -1953,10 +2096,6 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRelease]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[hold.unblock();
-trafficLight.turnOff();]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onWrapUp]]></Name>
@@ -2253,10 +2392,6 @@ trafficLight.turnOff();]]></Code>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRelease]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[hold.unblock();
-trafficLight.turnOff();]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onWrapUp]]></Name>
@@ -2336,18 +2471,30 @@ trafficLight.turnOff();]]></Code>
 					<Parameters>
 						<Parameter>
 							<Name><![CDATA[mode]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[self.BLOCK_AFTER_N_ENTITIES]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[nEntitiesForSelfBlock]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[1]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[condition]]></Name>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[initiallyBlocked]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[chargerAssignmentPending = true;]]></Code>
+							</Value>
 						</Parameter>
 					</Parameters>
 					<ReplicationFlag>false</ReplicationFlag>
@@ -2526,18 +2673,16 @@ trafficLight.turnOff();]]></Code>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeUnit]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[if (poolAC.idle() == 0 && poolDC.idle() == 0) {
-hold.block();
-updateEntrySignal();
-}]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onPrepareUnit]]></Name>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[chargerAssignmentPending = false;
+openDispatchIfAvailable();]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRemove]]></Name>
@@ -2586,7 +2731,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796157451077</Id>
 					<Name><![CDATA[delayAC]]></Name>
-					<X>460</X><Y>930</Y>
+					<X>470</X><Y>930</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2609,8 +2754,8 @@ updateEntrySignal();
 						<Parameter>
 							<Name><![CDATA[delayTime]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[uniform(300,302);]]></Code>
-								<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+								<Code><![CDATA[agent.energyNeeded / 9.0]]></Code>
+								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -2826,18 +2971,16 @@ updateEntrySignal();
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeUnit]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[if (poolAC.idle() == 0 && poolDC.idle() == 0) {
-hold.block();
-updateEntrySignal();
-}]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onPrepareUnit]]></Name>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[chargerAssignmentPending = false;
+openDispatchIfAvailable();]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRemove]]></Name>
@@ -2886,7 +3029,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796157543715</Id>
 					<Name><![CDATA[delayDC]]></Name>
-					<X>450</X><Y>1030</Y>
+					<X>470</X><Y>1030</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2909,8 +3052,8 @@ updateEntrySignal();
 						<Parameter>
 							<Name><![CDATA[delayTime]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[uniform(200,202);]]></Code>
-								<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+								<Code><![CDATA[agent.energyNeeded / 15.0]]></Code>
+								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -2975,7 +3118,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796400000001</Id>
 					<Name><![CDATA[disposeBalked]]></Name>
-					<X>310</X><Y>860</Y>
+					<X>120</X><Y>860</Y>
 					<Label><X>-30</X><Y>-30</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3024,7 +3167,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796370000006</Id>
 					<Name><![CDATA[disposeReneged]]></Name>
-					<X>190</X><Y>810</Y>
+					<X>290</X><Y>790</Y>
 					<Label><X>-30</X><Y>-30</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3073,7 +3216,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796233981493</Id>
 					<Name><![CDATA[carSource]]></Name>
-					<X>-130</X><Y>950</Y>
+					<X>-230</X><Y>950</Y>
 					<Label><X>-15</X><Y>-30</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3096,7 +3239,7 @@ updateEntrySignal();
 						<Parameter>
 							<Name><![CDATA[rate]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[1]]></Code>
+								<Code><![CDATA[dailyN * w[0]]]></Code>
 								<Unit Class="RateUnits"><![CDATA[PER_SECOND]]></Unit>
 							</Value>
 						</Parameter>
@@ -3136,7 +3279,7 @@ updateEntrySignal();
 						<Parameter>
 							<Name><![CDATA[road]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[road]]></Code>
+								<Code><![CDATA[road3]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -3383,7 +3526,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796234085752</Id>
 					<Name><![CDATA[carMoveToDC]]></Name>
-					<X>390</X><Y>1040</Y>
+					<X>400</X><Y>1040</Y>
 					<Label><X>-15</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3487,9 +3630,9 @@ updateEntrySignal();
 					</QuantityColumn>
 				</EmbeddedObject>
 				<EmbeddedObject>
-					<Id>1796234196286</Id>
-					<Name><![CDATA[carMoveTo]]></Name>
-					<X>630</X><Y>990</Y>
+					<Id>1796400000604</Id>
+					<Name><![CDATA[carMoveToExit]]></Name>
+					<X>740</X><Y>990</Y>
 					<Label><X>-15</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3512,7 +3655,7 @@ updateEntrySignal();
 						<Parameter>
 							<Name><![CDATA[road]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[road4]]></Code>
+								<Code><![CDATA[road6]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -3581,7 +3724,7 @@ updateEntrySignal();
 					</LocationNameCode>
 					<InitializationType>SPECIFIED_NUMBER</InitializationType>
 					<InitializationDatabaseTableQuery>
-						<Id>1796234196284</Id>
+						<Id>1796400000605</Id>
 						<TableReference>
 						</TableReference>
 					</InitializationDatabaseTableQuery>
@@ -3592,7 +3735,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796234254693</Id>
 					<Name><![CDATA[carDispose]]></Name>
-					<X>830</X><Y>1000</Y>
+					<X>870</X><Y>1000</Y>
 					<Label><X>-30</X><Y>-30</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3682,7 +3825,7 @@ updateEntrySignal();
 						<Parameter>
 							<Name><![CDATA[stopLine]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[stopLine]]></Code>
+								<Code><![CDATA[stopLine9]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -3797,7 +3940,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796300195848</Id>
 					<Name><![CDATA[waitStart]]></Name>
-					<X>90</X><Y>990</Y>
+					<X>-20</X><Y>990</Y>
 					<Label><X>-45</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3846,7 +3989,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796300230196</Id>
 					<Name><![CDATA[waitEnd]]></Name>
-					<X>200</X><Y>990</Y>
+					<X>210</X><Y>990</Y>
 					<Label><X>-35</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3904,7 +4047,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796300274803</Id>
 					<Name><![CDATA[startAC]]></Name>
-					<X>460</X><Y>850</Y>
+					<X>450</X><Y>850</Y>
 					<Label><X>-45</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4011,7 +4154,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796300339073</Id>
 					<Name><![CDATA[startDC]]></Name>
-					<X>440</X><Y>1100</Y>
+					<X>450</X><Y>1100</Y>
 					<Label><X>-45</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4060,7 +4203,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796300359417</Id>
 					<Name><![CDATA[endDC]]></Name>
-					<X>480</X><Y>1100</Y>
+					<X>500</X><Y>1100</Y>
 					<Label><X>-35</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4118,7 +4261,7 @@ updateEntrySignal();
 				<EmbeddedObject>
 					<Id>1796310982686</Id>
 					<Name><![CDATA[releaseCharger]]></Name>
-					<X>710</X><Y>980</Y>
+					<X>630</X><Y>980</Y>
 					<Label><X>-5</X><Y>-10</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4173,13 +4316,12 @@ updateEntrySignal();
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onReleaseUnit]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[hold.unblock();
-trafficLight.turnOff();]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[openDispatchIfAvailable();]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onWrapUpTerminated]]></Name>
@@ -4250,12 +4392,18 @@ trafficLight.turnOff();]]></Code>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[choiceIsVolatile]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitTrue]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[qLs.get(0).changeLineLength(-1);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitFalse]]></Name>
@@ -4289,7 +4437,7 @@ trafficLight.turnOff();]]></Code>
 				<EmbeddedObject>
 					<Id>1796369471497</Id>
 					<Name><![CDATA[returnReneged]]></Name>
-					<X>90</X><Y>860</Y>
+					<X>190</X><Y>780</Y>
 					<Label><X>-15</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4312,7 +4460,7 @@ trafficLight.turnOff();]]></Code>
 						<Parameter>
 							<Name><![CDATA[road]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[road]]></Code>
+								<Code><![CDATA[road6]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -4320,9 +4468,6 @@ trafficLight.turnOff();]]></Code>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[destination]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[self.END_OF_BACKWARD_LANE]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[parkingLotDestination]]></Name>
@@ -4341,9 +4486,15 @@ trafficLight.turnOff();]]></Code>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[throughRoads]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[{ roadRENEGE }]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[avoidRoads]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[{ road1, road2 }]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[changeSelectionPolicy]]></Name>
@@ -4360,14 +4511,11 @@ trafficLight.turnOff();]]></Code>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[trafficLight.turnOff();]]></Code>
+								<Code><![CDATA[renegedEVs++;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[updateEntrySignal();]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onWayNotFound]]></Name>
@@ -4401,7 +4549,7 @@ trafficLight.turnOff();]]></Code>
 				<EmbeddedObject>
 					<Id>1796400000003</Id>
 					<Name><![CDATA[returnBalked]]></Name>
-					<X>220</X><Y>850</Y>
+					<X>30</X><Y>850</Y>
 					<Label><X>-15</X><Y>-20</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4424,7 +4572,7 @@ trafficLight.turnOff();]]></Code>
 						<Parameter>
 							<Name><![CDATA[road]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[road]]></Code>
+								<Code><![CDATA[road6]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -4432,9 +4580,6 @@ trafficLight.turnOff();]]></Code>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[destination]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[self.END_OF_BACKWARD_LANE]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[parkingLotDestination]]></Name>
@@ -4453,9 +4598,15 @@ trafficLight.turnOff();]]></Code>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[throughRoads]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[{ road5 }]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[avoidRoads]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[{ road1, road2, roadRENEGE, roadRENEGE1 }]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[changeSelectionPolicy]]></Name>
@@ -4472,14 +4623,11 @@ trafficLight.turnOff();]]></Code>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[trafficLight.turnOff();]]></Code>
+								<Code><![CDATA[balkedEVs++;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[updateEntrySignal();]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onWayNotFound]]></Name>
@@ -4503,6 +4651,237 @@ trafficLight.turnOff();]]></Code>
 					<InitializationType>SPECIFIED_NUMBER</InitializationType>
 					<InitializationDatabaseTableQuery>
 						<Id>1796400000004</Id>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject>
+				<EmbeddedObject>
+					<Id>1796371193508</Id>
+					<Name><![CDATA[autobahnDecide]]></Name>
+					<X>-150</X><Y>940</Y>
+					<Label><X>-25</X><Y>-20</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+							<ClassName><![CDATA[SelectOutput]]></ClassName>
+							<ItemName><![CDATA[1412336242931]]></ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name><![CDATA[conditionIsProbabilistic]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[condition]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[probability]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[0.8]]></Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onAtEnter]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[choiceIsVolatile]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onEnter]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onExitTrue]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onExitFalse]]></Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code><![CDATA[100]]></Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<ColumnCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code><![CDATA[""]]></Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<Id>1796371193506</Id>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject>
+				<EmbeddedObject>
+					<Id>1796371298792</Id>
+					<Name><![CDATA[carMoveTo1]]></Name>
+					<X>-100</X><Y>810</Y>
+					<Label><X>-15</X><Y>-20</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarMoveTo]]></ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+							<ClassName><![CDATA[CarMoveTo]]></ClassName>
+							<ItemName><![CDATA[1431084833294]]></ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name><![CDATA[movesTo]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[road]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[road6]]></Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[parkingLot]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[destination]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[parkingLotDestination]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[parkingSpaceIndex]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[stopLine]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[busStop]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[stopLineBehavior]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[throughRoads]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[avoidRoads]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[{ road }]]></Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[changeSelectionPolicy]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[laneSelectionPolicy]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[laneIndex]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[roadsideNumber]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onEnter]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onExit]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onWayNotFound]]></Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code><![CDATA[100]]></Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<ColumnCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code><![CDATA[""]]></Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<Id>1796371298790</Id>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject>
+				<EmbeddedObject>
+					<Id>1796371362222</Id>
+					<Name><![CDATA[carDispose1]]></Name>
+					<X>-10</X><Y>820</Y>
+					<Label><X>-30</X><Y>-30</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+						<ClassName><![CDATA[CarDispose]]></ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName><![CDATA[com.anylogic.libraries.road]]></PackageName>
+							<ClassName><![CDATA[CarDispose]]></ClassName>
+							<ItemName><![CDATA[1424352404712]]></ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name><![CDATA[onEnter]]></Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code><![CDATA[100]]></Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<ColumnCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code><![CDATA[""]]></Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<Id>1796371362220</Id>
 						<TableReference>
 						</TableReference>
 					</InitializationDatabaseTableQuery>
@@ -4629,10 +5008,10 @@ trafficLight.turnOff();]]></Code>
 					<SignalStateAnimationVisible>true</SignalStateAnimationVisible>
 
 			<Presentation>
-				<Road SourceId="1796235168463" TargetId="1796235273415">
+				<Road SourceId="1796383859818" TargetId="1796235273415">
 					<Id>1796198644629</Id>
 					<Name><![CDATA[road1]]></Name>
-					<X>310</X><Y>220</Y>
+					<X>470</X><Y>215</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4650,24 +5029,24 @@ trafficLight.turnOff();]]></Code>
 					<BackwardLanesCount>1</BackwardLanesCount>
 					<Points>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>24.933</X><Y>1.833</Y><Z>0</Z></Point>
+						<Point><X>20.842</X><Y>1.833</Y><Z>0</Z></Point>
 						<Point><X>25</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>190</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>165</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>198.408</X><Y>23.543</Y><Z>0</Z></Point>
+						<Point><X>154.49</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>129.49</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>161.518</X><Y>23.543</Y><Z>0</Z></Point>
 					</Points>
 
 			<Presentation>
 				<ParkingLot>
 					<Id>1796233639385</Id>
 					<Name><![CDATA[parkingLotDC1]]></Name>
-					<X>381.333</X><Y>239.333</Y>
+					<X>527</X><Y>230.5</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>70.0</Offset>
+					<Offset>55.0</Offset>
 					<OnForwardSide>true</OnForwardSide>
 					<Type>PARALLEL</Type>
 					<ParkingSpaceCount>2</ParkingSpaceCount>
@@ -4690,7 +5069,7 @@ trafficLight.turnOff();]]></Code>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>182.0</Offset>
+					<Offset>146.49</Offset>
 					<OnForwardSide>true</OnForwardSide>
 					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
@@ -4749,104 +5128,10 @@ trafficLight.turnOff();]]></Code>
 			</Presentation>
 
 				</Road>
-				<RoadJunction>
-					<Id>1796235168463</Id>
-					<Name><![CDATA[intersection]]></Name>
-					<X>290</X><Y>210</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<FakeNode>false</FakeNode>
-
-			<Presentation>
-				<LaneConnector SourceId="1796198596554" TargetId="1796198644629">
-					<Id>1796367664913</Id>
-					<Name><![CDATA[laneConnector1]]></Name>
-					<X>268.0769521047184</X><Y>216.73066763348575</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>21.923047895281627</X><Y>-6.730667633485751</Y></Point>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>30.192380261795904</X><Y>8.626394360513132</Y></Point>
-						<Point><X>30.192380261795904</X><Y>8.626394360513132</Y></Point>
-						<Point><X>39.807619738204096</X><Y>11.373605639486897</Y></Point>
-						<Point><X>41.92304789528163</X><Y>10.269332366514249</Y></Point>
-						<Point><X>31.923047895281627</X><Y>10.269332366514249</Y></Point>
-						<Point><X>21.923047895281627</X><Y>-6.730667633485751</Y></Point>
-					</Points>
-					<SourceLane>0</SourceLane>
-					<TargetLane>0</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796198596554" TargetId="1796199895640">
-					<Id>1796367664915</Id>
-					<Name><![CDATA[laneConnector2]]></Name>
-					<X>268.0769521047184</X><Y>216.73066763348575</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>21.923047895281627</X><Y>-6.730667633485751</Y></Point>
-						<Point><X>11.178783564621654</X><Y>3.1939381613204887</Y></Point>
-						<Point><X>16.50715765173055</X><Y>13.527130918199703</Y></Point>
-						<Point><X>11.178783564621654</X><Y>3.1939381613204887</Y></Point>
-						<Point><X>24.968563411182913</X><Y>29.936139609635035</Y></Point>
-						<Point><X>24.968563411182913</X><Y>29.936139609635035</Y></Point>
-						<Point><X>16.50715765173055</X><Y>13.527130918199703</Y></Point>
-						<Point><X>30.29693749829181</X><Y>40.26933236651425</Y></Point>
-						<Point><X>41.92304789528163</X><Y>40.26933236651425</Y></Point>
-						<Point><X>30.29693749829181</X><Y>40.26933236651425</Y></Point>
-						<Point><X>21.923047895281627</X><Y>-6.730667633485751</Y></Point>
-					</Points>
-					<SourceLane>0</SourceLane>
-					<TargetLane>0</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796198596554" TargetId="1796367681414">
-					<Id>1796367683961</Id>
-					<Name><![CDATA[laneConnector3]]></Name>
-					<X>268.0769521047184</X><Y>216.73066763348575</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>21.923047895281627</X><Y>-6.730667633485751</Y></Point>
-						<Point><X>8.910253509070174</X><Y>2.545786716877217</Y></Point>
-						<Point><X>15.668659447897937</X><Y>-3.7943707551217756</Y></Point>
-						<Point><X>8.910253509070174</X><Y>2.545786716877217</Y></Point>
-						<Point><X>25.89783842968552</X><Y>-13.390510161486759</Y></Point>
-						<Point><X>25.89783842968552</X><Y>-13.390510161486759</Y></Point>
-						<Point><X>15.668659447897937</X><Y>-3.7943707551217756</Y></Point>
-						<Point><X>32.656244368513285</X><Y>-19.73066763348575</Y></Point>
-						<Point><X>41.92304789528163</X><Y>-19.73066763348575</Y></Point>
-						<Point><X>32.656244368513285</X><Y>-19.73066763348575</Y></Point>
-						<Point><X>21.923047895281627</X><Y>-6.730667633485751</Y></Point>
-					</Points>
-					<SourceLane>0</SourceLane>
-					<TargetLane>0</TargetLane>
-				</LaneConnector>
-			</Presentation>
-
-				</RoadJunction>
-				<Road SourceId="1796235168463" TargetId="1796235273415">
+				<Road SourceId="1796383859818" TargetId="1796235273415">
 					<Id>1796199895640</Id>
 					<Name><![CDATA[road2]]></Name>
-					<X>310</X><Y>250</Y>
+					<X>470</X><Y>240</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4864,24 +5149,24 @@ trafficLight.turnOff();]]></Code>
 					<BackwardLanesCount>1</BackwardLanesCount>
 					<Points>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>-5.726</X><Y>-24.336</Y><Z>0</Z></Point>
+						<Point><X>-4.786000000000001</X><Y>-24.336</Y><Z>0</Z></Point>
 						<Point><X>25</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>190</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>165</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>207.099</X><Y>18.238</Y><Z>0</Z></Point>
+						<Point><X>154.49</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>129.49</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>168.78300000000002</X><Y>18.238</Y><Z>0</Z></Point>
 					</Points>
 
 			<Presentation>
 				<ParkingLot>
 					<Id>1796233766338</Id>
 					<Name><![CDATA[parkingLotAC1]]></Name>
-					<X>342.6</X><Y>162.4</Y>
+					<X>499.5</X><Y>254</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>50.0</Offset>
+					<Offset>30.0</Offset>
 					<OnForwardSide>true</OnForwardSide>
 					<Type>PARALLEL</Type>
 					<ParkingSpaceCount>4</ParkingSpaceCount>
@@ -4904,7 +5189,7 @@ trafficLight.turnOff();]]></Code>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>182.0</Offset>
+					<Offset>146.49</Offset>
 					<OnForwardSide>true</OnForwardSide>
 					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
@@ -4963,10 +5248,10 @@ trafficLight.turnOff();]]></Code>
 			</Presentation>
 
 				</Road>
-				<Road SourceId="1796367338475" TargetId="1796235168463">
+				<Road SourceId="1796367338475" TargetId="1796382618808">
 					<Id>1796198596554</Id>
 					<Name><![CDATA[road]]></Name>
-					<X>200</X><Y>190</Y>
+					<X>130</X><Y>170</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4985,27 +5270,27 @@ trafficLight.turnOff();]]></Code>
 					<Points>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>-17.678</X><Y>-17.678</Y><Z>0</Z></Point>
-						<Point><X>24.038</X><Y>6.868</Y><Z>0</Z></Point>
-						<Point><X>70</X><Y>20</Y><Z>0</Z></Point>
-						<Point><X>45.962</X><Y>13.132</Y><Z>0</Z></Point>
-						<Point><X>95</X><Y>20</Y><Z>0</Z></Point>
+						<Point><X>25</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>100</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>75</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>124.781</X><Y>3.304</Y><Z>0</Z></Point>
 					</Points>
 
 			<Presentation>
 				<RoadStopline>
-					<Id>1796235201231</Id>
-					<Name><![CDATA[stopLine]]></Name>
+					<Id>1796382618845</Id>
+					<Name><![CDATA[stopLine9]]></Name>
 					<X>0</X><Y>0</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>64.80109889280519</Offset>
+					<Offset>92.0</Offset>
 					<OnForwardSide>true</OnForwardSide>
 					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
-					<Junction>1796235168463</Junction>
+					<Junction>1796382618808</Junction>
 					<StartSpeedLimitSign>false</StartSpeedLimitSign>
 					<SpeedLimitValue Class="UnitValue">
 						<Value Class="Double">40</Value>
@@ -5014,7 +5299,7 @@ trafficLight.turnOff();]]></Code>
 					<YieldSign>false</YieldSign>
 					<EndOfSpeedLimitSign>false</EndOfSpeedLimitSign>
 					<EmbeddedObject>
-						<Id>1796235201230</Id>
+						<Id>1796382618844</Id>
 						<ActiveObjectClass>
 							<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
 							<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
@@ -5048,7 +5333,7 @@ trafficLight.turnOff();]]></Code>
 						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
 						<InitializationDatabaseTableQuery>
-							<Id>1796235201229</Id>
+							<Id>1796382618843</Id>
 							<TableReference>
 							</TableReference>
 						</InitializationDatabaseTableQuery>
@@ -5063,7 +5348,7 @@ trafficLight.turnOff();]]></Code>
 				<RoadJunction>
 					<Id>1796367338475</Id>
 					<Name><![CDATA[intersection2]]></Name>
-					<X>140</X><Y>150</Y>
+					<X>80</X><Y>150</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5074,30 +5359,9 @@ trafficLight.turnOff();]]></Code>
 
 			<Presentation>
 				<LaneConnector SourceId="1796367338478" TargetId="1796367287995">
-					<Id>1796367572873</Id>
-					<Name><![CDATA[laneConnector6]]></Name>
-					<X>190.00001342177472</X><Y>129.0000000000043</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-50.000013421774725</X><Y>20.99999999999571</Y></Point>
-						<Point><X>-9.999999999997954</X><Y>-6.391321306864484E-6</Y></Point>
-						<Point><X>-87.33301342177472</X><Y>-4.291678123991005E-12</Y></Point>
-						<Point><X>-77.33301342177472</X><Y>-4.291678123991005E-12</Y></Point>
-						<Point><X>-50.000013421774725</X><Y>20.99999999999571</Y></Point>
-					</Points>
-					<SourceLane>0</SourceLane>
-					<TargetLane>0</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796367338478" TargetId="1796367287995">
-					<Id>1796367572875</Id>
+					<Id>1796371462013</Id>
 					<Name><![CDATA[laneConnector7]]></Name>
-					<X>190.0000044739249</X><Y>143.00000000000142</Y>
+					<X>130.00000402851202</X><Y>143.00000000000117</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5106,40 +5370,19 @@ trafficLight.turnOff();]]></Code>
 					<Z>0</Z>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-50.00000447392489</X><Y>6.999999999998579</Y></Point>
-						<Point><X>-9.999999999997954</X><Y>-6.391321278442774E-6</Y></Point>
-						<Point><X>-87.33300447392489</X><Y>-1.4210854715202004E-12</Y></Point>
-						<Point><X>-77.33300447392489</X><Y>-1.4210854715202004E-12</Y></Point>
-						<Point><X>-50.00000447392489</X><Y>6.999999999998579</Y></Point>
-					</Points>
-					<SourceLane>1</SourceLane>
-					<TargetLane>1</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796367287995" TargetId="1796367338478">
-					<Id>1796367572877</Id>
-					<Name><![CDATA[laneConnector8]]></Name>
-					<X>102.667</X><Y>171</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>37.333</X><Y>-21</Y></Point>
-						<Point><X>10</X><Y>0</Y></Point>
-						<Point><X>87.33298657822527</X><Y>-4.291678123991005E-12</Y></Point>
-						<Point><X>77.33298657822732</X><Y>-6.391325598542608E-6</Y></Point>
-						<Point><X>37.333</X><Y>-21</Y></Point>
+						<Point><X>-50.00000402851202</X><Y>6.999999999998835</Y></Point>
+						<Point><X>-9.999999999998337</X><Y>-5.7550171845832665E-6</Y></Point>
+						<Point><X>-87.33300402851202</X><Y>-1.1652900866465643E-12</Y></Point>
+						<Point><X>-77.33300402851202</X><Y>-1.1652900866465643E-12</Y></Point>
+						<Point><X>-50.00000402851202</X><Y>6.999999999998835</Y></Point>
 					</Points>
 					<SourceLane>0</SourceLane>
 					<TargetLane>0</TargetLane>
 				</LaneConnector>
 				<LaneConnector SourceId="1796367287995" TargetId="1796367338478">
-					<Id>1796367572879</Id>
-					<Name><![CDATA[laneConnector9]]></Name>
-					<X>102.667</X><Y>157</Y>
+					<Id>1796371462015</Id>
+					<Name><![CDATA[laneConnector10]]></Name>
+					<X>42.667</X><Y>157</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5150,17 +5393,17 @@ trafficLight.turnOff();]]></Code>
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>37.333</X><Y>-7</Y></Point>
 						<Point><X>10</X><Y>0</Y></Point>
-						<Point><X>87.33299552607511</X><Y>-1.4210854715202004E-12</Y></Point>
-						<Point><X>77.33299552607716</X><Y>-6.391322727949955E-6</Y></Point>
+						<Point><X>87.33299597148797</X><Y>-1.1652900866465643E-12</Y></Point>
+						<Point><X>77.33299597148962</X><Y>-5.755018349873353E-6</Y></Point>
 						<Point><X>37.333</X><Y>-7</Y></Point>
 					</Points>
-					<SourceLane>1</SourceLane>
-					<TargetLane>1</TargetLane>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
 				</LaneConnector>
 				<LaneConnector SourceId="1796367287995" TargetId="1796198596554">
-					<Id>1796367664911</Id>
-					<Name><![CDATA[laneConnector11]]></Name>
-					<X>102.667</X><Y>171</Y>
+					<Id>1796381771652</Id>
+					<Name><![CDATA[laneConnector9]]></Name>
+					<X>42.667</X><Y>157</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5169,14 +5412,11 @@ trafficLight.turnOff();]]></Code>
 					<Z>0</Z>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>37.333</X><Y>-21</Y></Point>
+						<Point><X>37.333</X><Y>-7</Y></Point>
 						<Point><X>10</X><Y>0</Y></Point>
-						<Point><X>10.499283265127616</X><Y>1.4704765364598416</Y></Point>
-						<Point><X>0.8840437887193957</X><Y>-1.2767347425139235</Y></Point>
-						<Point><X>10.499283265127616</X><Y>1.4704765364598416</Y></Point>
-						<Point><X>95.40995210471834</X><Y>25.73066763348578</Y></Point>
-						<Point><X>95.40995210471834</X><Y>25.73066763348578</Y></Point>
-						<Point><X>37.333</X><Y>-21</Y></Point>
+						<Point><X>87.333</X><Y>20</Y></Point>
+						<Point><X>77.333</X><Y>20</Y></Point>
+						<Point><X>37.333</X><Y>-7</Y></Point>
 					</Points>
 					<SourceLane>0</SourceLane>
 					<TargetLane>0</TargetLane>
@@ -5187,7 +5427,7 @@ trafficLight.turnOff();]]></Code>
 				<Road TargetId="1796367338475">
 					<Id>1796367287995</Id>
 					<Name><![CDATA[road3]]></Name>
-					<X>60</X><Y>150</Y>
+					<X>0</X><Y>150</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5200,9 +5440,9 @@ trafficLight.turnOff();]]></Code>
 					</DelimiterWidth>
 					<RoadDelimiterColor>-16744448</RoadDelimiterColor>
 					<RoadDelimiterMaterial>null</RoadDelimiterMaterial>
-					<ForwardLanesCount>2</ForwardLanesCount>
+					<ForwardLanesCount>1</ForwardLanesCount>
 					<Bidirectional>true</Bidirectional>
-					<BackwardLanesCount>2</BackwardLanesCount>
+					<BackwardLanesCount>1</BackwardLanesCount>
 					<Points>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>25</X><Y>0</Y><Z>0</Z></Point>
@@ -5224,7 +5464,7 @@ trafficLight.turnOff();]]></Code>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 					<Offset>34.667</Offset>
 					<OnForwardSide>true</OnForwardSide>
-					<LeftLane>2</LeftLane>
+					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
 					<Junction>1796367338475</Junction>
 					<StartSpeedLimitSign>false</StartSpeedLimitSign>
@@ -5281,10 +5521,10 @@ trafficLight.turnOff();]]></Code>
 			</Presentation>
 
 				</Road>
-				<Road SourceId="1796367338475" TargetId="1796367743970">
+				<Road SourceId="1796367338475" TargetId="1796383727566">
 					<Id>1796367338478</Id>
 					<Name><![CDATA[road5]]></Name>
-					<X>190</X><Y>150</Y>
+					<X>130</X><Y>150</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5297,16 +5537,16 @@ trafficLight.turnOff();]]></Code>
 					</DelimiterWidth>
 					<RoadDelimiterColor>-16744448</RoadDelimiterColor>
 					<RoadDelimiterMaterial>null</RoadDelimiterMaterial>
-					<ForwardLanesCount>2</ForwardLanesCount>
+					<ForwardLanesCount>1</ForwardLanesCount>
 					<Bidirectional>true</Bidirectional>
-					<BackwardLanesCount>2</BackwardLanesCount>
+					<BackwardLanesCount>1</BackwardLanesCount>
 					<Points>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>24.9999999999949</X><Y>1.5978303234162225E-5</Y><Z>0</Z></Point>
-						<Point><X>24.9999999999949</X><Y>1.5978303234162225E-5</Y><Z>0</Z></Point>
-						<Point><X>542.6666666666667</X><Y>3.4683570220295223E-4</Y><Z>0</Z></Point>
-						<Point><X>517.6666666666719</X><Y>3.3085739896879E-4</Y><Z>0</Z></Point>
-						<Point><X>517.6666666666719</X><Y>3.3085739896879E-4</Y><Z>0</Z></Point>
+						<Point><X>24.999999999995865</X><Y>1.4387542956425395E-5</Y><Z>0</Z></Point>
+						<Point><X>24.999999999995858</X><Y>1.4387542956425391E-5</Y><Z>0</Z></Point>
+						<Point><X>351.33333333321394</X><Y>2.0219293701426297E-4</Y><Z>0</Z></Point>
+						<Point><X>326.3333333332181</X><Y>1.8780539405783758E-4</Y><Z>0</Z></Point>
+						<Point><X>376.3333333332098</X><Y>2.1658047997068835E-4</Y><Z>0</Z></Point>
 					</Points>
 
 			<Presentation>
@@ -5321,7 +5561,7 @@ trafficLight.turnOff();]]></Code>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 					<Offset>8.0</Offset>
 					<OnForwardSide>false</OnForwardSide>
-					<LeftLane>2</LeftLane>
+					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
 					<Junction>1796367338475</Junction>
 					<StartSpeedLimitSign>false</StartSpeedLimitSign>
@@ -5376,19 +5616,19 @@ trafficLight.turnOff();]]></Code>
 					</EmbeddedObject>
 				</RoadStopline>
 				<RoadStopline>
-					<Id>1796367743999</Id>
-					<Name><![CDATA[stopLine6]]></Name>
+					<Id>1796383727619</Id>
+					<Name><![CDATA[stopLine11]]></Name>
 					<X>0</X><Y>0</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>534.6666666667776</Offset>
+					<Offset>343.3333333332721</Offset>
 					<OnForwardSide>true</OnForwardSide>
-					<LeftLane>2</LeftLane>
+					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
-					<Junction>1796367743970</Junction>
+					<Junction>1796383727566</Junction>
 					<StartSpeedLimitSign>false</StartSpeedLimitSign>
 					<SpeedLimitValue Class="UnitValue">
 						<Value Class="Double">40</Value>
@@ -5397,7 +5637,7 @@ trafficLight.turnOff();]]></Code>
 					<YieldSign>false</YieldSign>
 					<EndOfSpeedLimitSign>false</EndOfSpeedLimitSign>
 					<EmbeddedObject>
-						<Id>1796367743998</Id>
+						<Id>1796383727618</Id>
 						<ActiveObjectClass>
 							<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
 							<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
@@ -5431,7 +5671,7 @@ trafficLight.turnOff();]]></Code>
 						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
 						<InitializationDatabaseTableQuery>
-							<Id>1796367743997</Id>
+							<Id>1796383727617</Id>
 							<TableReference>
 							</TableReference>
 						</InitializationDatabaseTableQuery>
@@ -5446,7 +5686,7 @@ trafficLight.turnOff();]]></Code>
 				<RoadJunction>
 					<Id>1796235273415</Id>
 					<Name><![CDATA[intersection1]]></Name>
-					<X>500</X><Y>210</Y>
+					<X>642.192</X><Y>210</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5459,7 +5699,7 @@ trafficLight.turnOff();]]></Code>
 				<LaneConnector SourceId="1796198644629" TargetId="1796199675470">
 					<Id>1796367644262</Id>
 					<Name><![CDATA[laneConnector4]]></Name>
-					<X>500</X><Y>227</Y>
+					<X>624.49</X><Y>222</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5468,17 +5708,17 @@ trafficLight.turnOff();]]></Code>
 					<Z>0</Z>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>-17</Y></Point>
-						<Point><X>9.078987648688155</X><Y>0</Y></Point>
-						<Point><X>16.018216901845904</X><Y>-5.854495204298331</Y></Point>
-						<Point><X>9.078987648688155</X><Y>0</Y></Point>
-						<Point><X>24.764461514842083</X><Y>-13.233534759606925</Y></Point>
-						<Point><X>24.764461514842083</X><Y>-13.233534759606925</Y></Point>
-						<Point><X>16.018216901845904</X><Y>-5.854495204298331</Y></Point>
-						<Point><X>31.703690767999774</X><Y>-19.088029963905257</Y></Point>
-						<Point><X>40.73279349162635</X><Y>-20.038461829550158</Y></Point>
-						<Point><X>31.703690767999774</X><Y>-19.088029963905257</Y></Point>
-						<Point><X>0</X><Y>-17</Y></Point>
+						<Point><X>17.701999999999998</X><Y>-12</Y></Point>
+						<Point><X>13.028075926709448</X><Y>0</Y></Point>
+						<Point><X>24.151869985360236</X><Y>-6.781737837223659</Y></Point>
+						<Point><X>13.028075926709448</X><Y>0</Y></Point>
+						<Point><X>36.55487189130213</X><Y>-14.343358169026601</Y></Point>
+						<Point><X>36.55487189130213</X><Y>-14.343358169026601</Y></Point>
+						<Point><X>24.151869985360236</X><Y>-6.781737837223659</Y></Point>
+						<Point><X>47.678665949952915</X><Y>-21.12509600625026</Y></Point>
+						<Point><X>59.99070484722017</X><Y>-25.384727509594853</Y></Point>
+						<Point><X>47.678665949952915</X><Y>-21.12509600625026</Y></Point>
+						<Point><X>17.701999999999998</X><Y>-12</Y></Point>
 					</Points>
 					<SourceLane>0</SourceLane>
 					<TargetLane>0</TargetLane>
@@ -5486,7 +5726,7 @@ trafficLight.turnOff();]]></Code>
 				<LaneConnector SourceId="1796199895640" TargetId="1796199675470">
 					<Id>1796367644283</Id>
 					<Name><![CDATA[laneConnector5]]></Name>
-					<X>500</X><Y>257</Y>
+					<X>624.49</X><Y>247</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5495,44 +5735,17 @@ trafficLight.turnOff();]]></Code>
 					<Z>0</Z>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>-47</Y></Point>
-						<Point><X>12.904275458775373</X><Y>0</Y></Point>
-						<Point><X>16.70256102185465</X><Y>-12.33261334418853</Y></Point>
-						<Point><X>12.904275458775373</X><Y>0</Y></Point>
-						<Point><X>24.10113561879507</X><Y>-36.354967189598284</Y></Point>
-						<Point><X>24.10113561879507</X><Y>-36.354967189598284</Y></Point>
-						<Point><X>16.70256102185465</X><Y>-12.33261334418853</Y></Point>
-						<Point><X>27.89942118187423</X><Y>-48.687580533786786</Y></Point>
-						<Point><X>40.73279349162635</X><Y>-50.03846182955016</Y></Point>
-						<Point><X>27.89942118187423</X><Y>-48.687580533786786</Y></Point>
-						<Point><X>0</X><Y>-47</Y></Point>
-					</Points>
-					<SourceLane>0</SourceLane>
-					<TargetLane>0</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796367681414" TargetId="1796199675470">
-					<Id>1796367683968</Id>
-					<Name><![CDATA[laneConnector12]]></Name>
-					<X>500</X><Y>197</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>0</X><Y>13</Y></Point>
-						<Point><X>8.38663867912004</X><Y>0</Y></Point>
-						<Point><X>16.030183086291572</X><Y>3.451367443450323</Y></Point>
-						<Point><X>8.38663867912004</X><Y>0</Y></Point>
-						<Point><X>24.748691186388328</X><Y>7.388124189953885</Y></Point>
-						<Point><X>24.748691186388328</X><Y>7.388124189953885</Y></Point>
-						<Point><X>16.030183086291572</X><Y>3.451367443450323</Y></Point>
-						<Point><X>32.3922355935598</X><Y>10.839491633404208</Y></Point>
-						<Point><X>40.73279349162635</X><Y>9.961538170449842</Y></Point>
-						<Point><X>32.3922355935598</X><Y>10.839491633404208</Y></Point>
-						<Point><X>0</X><Y>13</Y></Point>
+						<Point><X>17.701999999999998</X><Y>-37</Y></Point>
+						<Point><X>15.668446552587625</X><Y>0</Y></Point>
+						<Point><X>24.226881098432955</X><Y>-13.124534867787844</Y></Point>
+						<Point><X>15.668446552587625</X><Y>0</Y></Point>
+						<Point><X>36.62497838041543</X><Y>-32.137271274190255</Y></Point>
+						<Point><X>36.62497838041543</X><Y>-32.137271274190255</Y></Point>
+						<Point><X>24.226881098432955</X><Y>-13.124534867787844</Y></Point>
+						<Point><X>45.183412926260644</X><Y>-45.2618061419781</Y></Point>
+						<Point><X>59.99070484722017</X><Y>-50.38472750959485</Y></Point>
+						<Point><X>45.183412926260644</X><Y>-45.2618061419781</Y></Point>
+						<Point><X>17.701999999999998</X><Y>-37</Y></Point>
 					</Points>
 					<SourceLane>0</SourceLane>
 					<TargetLane>0</TargetLane>
@@ -5543,7 +5756,7 @@ trafficLight.turnOff();]]></Code>
 				<Road SourceId="1796235273415" TargetId="1796367743970">
 					<Id>1796199675470</Id>
 					<Name><![CDATA[road4]]></Name>
-					<X>540</X><Y>200</Y>
+					<X>682.192</X><Y>190</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5562,10 +5775,10 @@ trafficLight.turnOff();]]></Code>
 					<Points>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>-25</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>24.863</X><Y>-2.617</Y><Z>0</Z></Point>
-						<Point><X>190</X><Y>-20</Y><Z>0</Z></Point>
-						<Point><X>165.138</X><Y>-17.383</Y><Z>0</Z></Point>
-						<Point><X>212.655</X><Y>-30.572</Y><Z>0</Z></Point>
+						<Point><X>23.62597318001835</X><Y>-8.173945882929127</Y><Z>0</Z></Point>
+						<Point><X>57.80799999999999</X><Y>-20</Y><Z>0</Z></Point>
+						<Point><X>34.182026819981644</X><Y>-11.826054117070873</Y><Z>0</Z></Point>
+						<Point><X>80.463</X><Y>-30.572000000000003</Y><Z>0</Z></Point>
 					</Points>
 
 			<Presentation>
@@ -5578,7 +5791,7 @@ trafficLight.turnOff();]]></Code>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>183.049731745428</Offset>
+					<Offset>53.0</Offset>
 					<OnForwardSide>true</OnForwardSide>
 					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
@@ -5637,103 +5850,6 @@ trafficLight.turnOff();]]></Code>
 			</Presentation>
 
 				</Road>
-				<Road SourceId="1796235168463" TargetId="1796235273415">
-					<Id>1796367681414</Id>
-					<Name><![CDATA[roadRENEGE]]></Name>
-					<X>310</X><Y>190</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<DelimiterWidth Class="UnitValue">
-						<Value Class="Double">0</Value>
-						<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
-					</DelimiterWidth>
-					<RoadDelimiterColor>-16744448</RoadDelimiterColor>
-					<RoadDelimiterMaterial>null</RoadDelimiterMaterial>
-					<ForwardLanesCount>1</ForwardLanesCount>
-					<Bidirectional>false</Bidirectional>
-					<BackwardLanesCount>1</BackwardLanesCount>
-					<Points>
-						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>24.933</X><Y>1.833</Y><Z>0</Z></Point>
-						<Point><X>25</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>190</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>165</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>198.408</X><Y>23.543</Y><Z>0</Z></Point>
-					</Points>
-
-			<Presentation>
-				<RoadStopline>
-					<Id>1796367683974</Id>
-					<Name><![CDATA[stopLine5]]></Name>
-					<X>0</X><Y>0</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>182.0</Offset>
-					<OnForwardSide>true</OnForwardSide>
-					<LeftLane>1</LeftLane>
-					<RightLane>0</RightLane>
-					<Junction>1796235273415</Junction>
-					<StartSpeedLimitSign>false</StartSpeedLimitSign>
-					<SpeedLimitValue Class="UnitValue">
-						<Value Class="Double">40</Value>
-						<Unit Class="SpeedUnits"><![CDATA[KPH]]></Unit>
-					</SpeedLimitValue>
-					<YieldSign>false</YieldSign>
-					<EndOfSpeedLimitSign>false</EndOfSpeedLimitSign>
-					<EmbeddedObject>
-						<Id>1796367683973</Id>
-						<ActiveObjectClass>
-							<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
-							<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
-						</ActiveObjectClass>
-						<GenericParameterSubstitute>
-							<GenericParameterSubstituteReference>
-								<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
-								<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
-								<ItemName><![CDATA[1587667461380]]></ItemName>
-							</GenericParameterSubstituteReference>
-						</GenericParameterSubstitute>
-						<Parameters>
-							<Parameter>
-								<Name><![CDATA[onCarPassed]]></Name>
-							</Parameter>
-						</Parameters>
-						<ReplicationFlag>false</ReplicationFlag>
-						<Replication Class="CodeValue">
-							<Code><![CDATA[100]]></Code>
-						</Replication>
-						<CollectionType>ARRAY_LIST_BASED</CollectionType>
-						<InitialLocationType>XYZ</InitialLocationType>
-						<ColumnCode Class="CodeValue">
-							<Code><![CDATA[0]]></Code>
-						</ColumnCode>
-						<RowCode Class="CodeValue">
-							<Code><![CDATA[0]]></Code>
-						</RowCode>
-						<LocationNameCode Class="CodeValue">
-							<Code><![CDATA[""]]></Code>
-						</LocationNameCode>
-						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery>
-							<Id>1796367683972</Id>
-							<TableReference>
-							</TableReference>
-						</InitializationDatabaseTableQuery>
-						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-						<QuantityColumn>
-						</QuantityColumn>
-					</EmbeddedObject>
-				</RoadStopline>
-			</Presentation>
-
-				</Road>
 				<RoadJunction>
 					<Id>1796367743970</Id>
 					<Name><![CDATA[intersection3]]></Name>
@@ -5747,10 +5863,10 @@ trafficLight.turnOff();]]></Code>
 					<FakeNode>false</FakeNode>
 
 			<Presentation>
-				<LaneConnector SourceId="1796367743973" TargetId="1796367338478">
-					<Id>1796367856349</Id>
-					<Name><![CDATA[laneConnector14]]></Name>
-					<X>825.9719084736381</X><Y>129</Y>
+				<LaneConnector SourceId="1796199675470" TargetId="1796367743973">
+					<Id>1796371467384</Id>
+					<Name><![CDATA[laneConnector18]]></Name>
+					<X>742.2887048472202</X><Y>176.61527249040515</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5759,18 +5875,42 @@ trafficLight.turnOff();]]></Code>
 					<Z>0</Z>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-55.97190847363811</X><Y>21</Y></Point>
-						<Point><X>-10</X><Y>0</Y></Point>
-						<Point><X>-93.30522838519664</X><Y>3.4683570649463036E-4</Y></Point>
-						<Point><X>-83.30522838519869</X><Y>3.5322702780149484E-4</Y></Point>
-						<Point><X>-55.97190847363811</X><Y>21</Y></Point>
+						<Point><X>27.711295152779826</X><Y>-26.615272490405147</Y></Point>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>31.192010150293413</X><Y>-10.791589451388546</Y></Point>
+						<Point><X>31.192010150293413</X><Y>-10.791589451388546</Y></Point>
+						<Point><X>40.64239942230074</X><Y>-14.061167804560199</Y></Point>
+						<Point><X>83.68320362641794</X><Y>-19.615272490405147</Y></Point>
+						<Point><X>73.68320362641794</X><Y>-19.615272490405147</Y></Point>
+						<Point><X>27.711295152779826</X><Y>-26.615272490405147</Y></Point>
 					</Points>
 					<SourceLane>0</SourceLane>
 					<TargetLane>0</TargetLane>
 				</LaneConnector>
-				<LaneConnector SourceId="1796367743973" TargetId="1796367338478">
-					<Id>1796367856351</Id>
-					<Name><![CDATA[laneConnector15]]></Name>
+				<LaneConnector SourceId="1796383727569" TargetId="1796367743973">
+					<Id>1796383727581</Id>
+					<Name><![CDATA[laneConnector2]]></Name>
+					<X>732.6666626381547</X><Y>157.00034683570104</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>37.33333736184534</X><Y>-7.000346835701038</Y></Point>
+						<Point><X>9.999999999998408</X><Y>5.7550171845832665E-6</Y></Point>
+						<Point><X>93.30524583548345</X><Y>-3.4683570103766215E-4</Y></Point>
+						<Point><X>83.30524583548345</X><Y>-3.4683570103766215E-4</Y></Point>
+						<Point><X>37.33333736184534</X><Y>-7.000346835701038</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
+				</LaneConnector>
+				<LaneConnector SourceId="1796367743973" TargetId="1796383727569">
+					<Id>1796383727583</Id>
+					<Name><![CDATA[laneConnector13]]></Name>
 					<X>825.9719084736381</X><Y>143</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
@@ -5782,78 +5922,9 @@ trafficLight.turnOff();]]></Code>
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>-55.97190847363811</X><Y>7</Y></Point>
 						<Point><X>-10</X><Y>0</Y></Point>
-						<Point><X>-93.30523733304642</X><Y>3.468357036240377E-4</Y></Point>
-						<Point><X>-83.30523733304847</X><Y>3.532270249309022E-4</Y></Point>
+						<Point><X>-93.30523777845929</X><Y>3.468357033682423E-4</Y></Point>
+						<Point><X>-83.30523777846099</X><Y>3.525907205528256E-4</Y></Point>
 						<Point><X>-55.97190847363811</X><Y>7</Y></Point>
-					</Points>
-					<SourceLane>1</SourceLane>
-					<TargetLane>1</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796367338478" TargetId="1796367743973">
-					<Id>1796367856353</Id>
-					<Name><![CDATA[laneConnector16]]></Name>
-					<X>732.666653244892</X><Y>171.0003468356979</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>37.33334675510798</X><Y>-21.00034683569791</Y></Point>
-						<Point><X>9.999999999997954</X><Y>6.391321306864484E-6</Y></Point>
-						<Point><X>93.30525522874609</X><Y>-3.468356979112741E-4</Y></Point>
-						<Point><X>83.30525522874609</X><Y>-3.468356979112741E-4</Y></Point>
-						<Point><X>37.33334675510798</X><Y>-21.00034683569791</Y></Point>
-					</Points>
-					<SourceLane>0</SourceLane>
-					<TargetLane>0</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796367338478" TargetId="1796367743973">
-					<Id>1796367856355</Id>
-					<Name><![CDATA[laneConnector17]]></Name>
-					<X>732.6666621927418</X><Y>157.00034683570078</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>37.333337807258204</X><Y>-7.000346835700782</Y></Point>
-						<Point><X>9.999999999997954</X><Y>6.391321278442774E-6</Y></Point>
-						<Point><X>93.30524628089631</X><Y>-3.4683570078186676E-4</Y></Point>
-						<Point><X>83.30524628089631</X><Y>-3.4683570078186676E-4</Y></Point>
-						<Point><X>37.333337807258204</X><Y>-7.000346835700782</Y></Point>
-					</Points>
-					<SourceLane>1</SourceLane>
-					<TargetLane>1</TargetLane>
-				</LaneConnector>
-				<LaneConnector SourceId="1796199675470" TargetId="1796367743973">
-					<Id>1796367856357</Id>
-					<Name><![CDATA[laneConnector18]]></Name>
-					<X>730.7327934916264</X><Y>186.96153817044984</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Z>0</Z>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>39.26720650837365</X><Y>-36.96153817044984</Y></Point>
-						<Point><X>19.20735806530263</X><Y>-2.0218271647686947</Y></Point>
-						<Point><X>37.962696560520385</X><Y>-6.631346322201949</Y></Point>
-						<Point><X>19.20735806530263</X><Y>-2.0218271647686947</Y></Point>
-						<Point><X>57.170299613559905</X><Y>-11.352019013016587</Y></Point>
-						<Point><X>57.170299613559905</X><Y>-11.352019013016587</Y></Point>
-						<Point><X>37.962696560520385</X><Y>-6.631346322201949</Y></Point>
-						<Point><X>75.92563810877778</X><Y>-15.961538170449842</Y></Point>
-						<Point><X>95.23911498201176</X><Y>-15.961538170449842</Y></Point>
-						<Point><X>75.92563810877778</X><Y>-15.961538170449842</Y></Point>
-						<Point><X>39.26720650837365</X><Y>-36.96153817044984</Y></Point>
 					</Points>
 					<SourceLane>0</SourceLane>
 					<TargetLane>0</TargetLane>
@@ -5877,9 +5948,9 @@ trafficLight.turnOff();]]></Code>
 					</DelimiterWidth>
 					<RoadDelimiterColor>-16744448</RoadDelimiterColor>
 					<RoadDelimiterMaterial>null</RoadDelimiterMaterial>
-					<ForwardLanesCount>2</ForwardLanesCount>
+					<ForwardLanesCount>1</ForwardLanesCount>
 					<Bidirectional>true</Bidirectional>
-					<BackwardLanesCount>2</BackwardLanesCount>
+					<BackwardLanesCount>1</BackwardLanesCount>
 					<Points>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>-37.48093607305936</X><Y>0</Y><Z>0</Z></Point>
@@ -5901,7 +5972,7 @@ trafficLight.turnOff();]]></Code>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 					<Offset>8.0</Offset>
 					<OnForwardSide>false</OnForwardSide>
-					<LeftLane>2</LeftLane>
+					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
 					<Junction>1796367743970</Junction>
 					<StartSpeedLimitSign>false</StartSpeedLimitSign>
@@ -5958,6 +6029,591 @@ trafficLight.turnOff();]]></Code>
 			</Presentation>
 
 				</Road>
+				<RoadJunction>
+					<Id>1796382618808</Id>
+					<Name><![CDATA[intersection4]]></Name>
+					<X>210</X><Y>190</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<FakeNode>false</FakeNode>
+
+			<Presentation>
+				<LaneConnector SourceId="1796198596554" TargetId="1796383707679">
+					<Id>1796384988181</Id>
+					<Name><![CDATA[laneConnector1]]></Name>
+					<X>230</X><Y>177</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-20</X><Y>13</Y></Point>
+						<Point><X>10</X><Y>0</Y></Point>
+						<Point><X>40</X><Y>0</Y></Point>
+						<Point><X>30</X><Y>0</Y></Point>
+						<Point><X>-20</X><Y>13</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
+				</LaneConnector>
+				<LaneConnector SourceId="1796198596554" TargetId="1796382618811">
+					<Id>1796385026868</Id>
+					<Name><![CDATA[laneConnector3]]></Name>
+					<X>230</X><Y>177</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-20</X><Y>13</Y></Point>
+						<Point><X>11.068012064939523</X><Y>0</Y></Point>
+						<Point><X>17.944314695075718</X><Y>8.67279385252695</Y></Point>
+						<Point><X>11.068012064939523</X><Y>0</Y></Point>
+						<Point><X>26.911283424801525</X><Y>19.982457702127874</Y></Point>
+						<Point><X>26.911283424801525</X><Y>19.982457702127874</Y></Point>
+						<Point><X>17.944314695075718</X><Y>8.67279385252695</Y></Point>
+						<Point><X>33.78758605493772</X><Y>28.655251554654797</Y></Point>
+						<Point><X>42.79399793189896</X><Y>35.08840289534143</Y></Point>
+						<Point><X>33.78758605493772</X><Y>28.655251554654797</Y></Point>
+						<Point><X>-20</X><Y>13</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
+				</LaneConnector>
+				<LaneConnector SourceId="1796198596554" TargetId="1796382618811">
+					<Id>1796385472620</Id>
+					<Name><![CDATA[laneConnector6]]></Name>
+					<X>230</X><Y>177</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-20</X><Y>13</Y></Point>
+						<Point><X>10</X><Y>0</Y></Point>
+						<Point><X>32.20600206810104</X><Y>10.320898172829061</Y></Point>
+						<Point><X>24.06866735603367</X><Y>4.508516235638098</Y></Point>
+						<Point><X>32.20600206810104</X><Y>10.320898172829061</Y></Point>
+						<Point><X>50.93133264396636</X><Y>23.696134298447134</Y></Point>
+						<Point><X>50.93133264396636</X><Y>23.696134298447134</Y></Point>
+						<Point><X>-20</X><Y>13</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>1</TargetLane>
+				</LaneConnector>
+			</Presentation>
+
+				</RoadJunction>
+				<Road SourceId="1796382618808" TargetId="1796383727566">
+					<Id>1796383707679</Id>
+					<Name><![CDATA[roadRENEGE]]></Name>
+					<X>270</X><Y>170</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<DelimiterWidth Class="UnitValue">
+						<Value Class="Double">0</Value>
+						<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+					</DelimiterWidth>
+					<RoadDelimiterColor>-16744448</RoadDelimiterColor>
+					<RoadDelimiterMaterial>null</RoadDelimiterMaterial>
+					<ForwardLanesCount>1</ForwardLanesCount>
+					<Bidirectional>false</Bidirectional>
+					<BackwardLanesCount>4</BackwardLanesCount>
+					<Points>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>-24.146</X><Y>6.478</Y><Z>0</Z></Point>
+						<Point><X>25</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>210</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>185</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>234.62</X><Y>-4.345000000000001</Y><Z>0</Z></Point>
+					</Points>
+
+			<Presentation>
+				<RoadStopline>
+					<Id>1796383727623</Id>
+					<Name><![CDATA[stopLine12]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Offset>202.0</Offset>
+					<OnForwardSide>true</OnForwardSide>
+					<LeftLane>1</LeftLane>
+					<RightLane>0</RightLane>
+					<Junction>1796383727566</Junction>
+					<StartSpeedLimitSign>false</StartSpeedLimitSign>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">40</Value>
+						<Unit Class="SpeedUnits"><![CDATA[KPH]]></Unit>
+					</SpeedLimitValue>
+					<YieldSign>false</YieldSign>
+					<EndOfSpeedLimitSign>false</EndOfSpeedLimitSign>
+					<EmbeddedObject>
+						<Id>1796383727622</Id>
+						<ActiveObjectClass>
+							<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+							<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+								<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+								<ItemName><![CDATA[1587667461380]]></ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters>
+							<Parameter>
+								<Name><![CDATA[onCarPassed]]></Name>
+							</Parameter>
+						</Parameters>
+						<ReplicationFlag>false</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code><![CDATA[100]]></Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<ColumnCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</LocationNameCode>
+						<InitializationType>SPECIFIED_NUMBER</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<Id>1796383727621</Id>
+							<TableReference>
+							</TableReference>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn>
+						</QuantityColumn>
+					</EmbeddedObject>
+				</RoadStopline>
+			</Presentation>
+
+				</Road>
+				<Road SourceId="1796383727566" TargetId="1796367743970">
+					<Id>1796383727569</Id>
+					<Name><![CDATA[road9]]></Name>
+					<X>518.6666666665411</X><Y>150.0002236783345</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<DelimiterWidth Class="UnitValue">
+						<Value Class="Double">0</Value>
+						<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+					</DelimiterWidth>
+					<RoadDelimiterColor>-16744448</RoadDelimiterColor>
+					<RoadDelimiterMaterial>null</RoadDelimiterMaterial>
+					<ForwardLanesCount>1</ForwardLanesCount>
+					<Bidirectional>true</Bidirectional>
+					<BackwardLanesCount>1</BackwardLanesCount>
+					<Points>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>-24.99999999999586</X><Y>-1.4387542956425386E-5</Y><Z>0</Z></Point>
+						<Point><X>24.99999999999586</X><Y>1.4387542956425388E-5</Y><Z>0</Z></Point>
+						<Point><X>214.00000000012562</X><Y>1.23157367707094E-4</Y><Z>0</Z></Point>
+						<Point><X>189.00000000012977</X><Y>1.0876982475066863E-4</Y><Z>0</Z></Point>
+						<Point><X>189.00000000012972</X><Y>1.087698247506686E-4</Y><Z>0</Z></Point>
+					</Points>
+
+			<Presentation>
+				<RoadStopline>
+					<Id>1796367743999</Id>
+					<Name><![CDATA[stopLine6]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Offset>206.00000000016107</Offset>
+					<OnForwardSide>true</OnForwardSide>
+					<LeftLane>1</LeftLane>
+					<RightLane>0</RightLane>
+					<Junction>1796367743970</Junction>
+					<StartSpeedLimitSign>false</StartSpeedLimitSign>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">40</Value>
+						<Unit Class="SpeedUnits"><![CDATA[KPH]]></Unit>
+					</SpeedLimitValue>
+					<YieldSign>false</YieldSign>
+					<EndOfSpeedLimitSign>false</EndOfSpeedLimitSign>
+					<EmbeddedObject>
+						<Id>1796367743998</Id>
+						<ActiveObjectClass>
+							<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+							<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+								<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+								<ItemName><![CDATA[1587667461380]]></ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters>
+							<Parameter>
+								<Name><![CDATA[onCarPassed]]></Name>
+							</Parameter>
+						</Parameters>
+						<ReplicationFlag>false</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code><![CDATA[100]]></Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<ColumnCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</LocationNameCode>
+						<InitializationType>SPECIFIED_NUMBER</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<Id>1796367743997</Id>
+							<TableReference>
+							</TableReference>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn>
+						</QuantityColumn>
+					</EmbeddedObject>
+				</RoadStopline>
+				<RoadStopline>
+					<Id>1796383727627</Id>
+					<Name><![CDATA[stopLine13]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Offset>8.0</Offset>
+					<OnForwardSide>false</OnForwardSide>
+					<LeftLane>1</LeftLane>
+					<RightLane>0</RightLane>
+					<Junction>1796383727566</Junction>
+					<StartSpeedLimitSign>false</StartSpeedLimitSign>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">40</Value>
+						<Unit Class="SpeedUnits"><![CDATA[KPH]]></Unit>
+					</SpeedLimitValue>
+					<YieldSign>false</YieldSign>
+					<EndOfSpeedLimitSign>false</EndOfSpeedLimitSign>
+					<EmbeddedObject>
+						<Id>1796383727626</Id>
+						<ActiveObjectClass>
+							<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+							<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+								<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+								<ItemName><![CDATA[1587667461380]]></ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters>
+							<Parameter>
+								<Name><![CDATA[onCarPassed]]></Name>
+							</Parameter>
+						</Parameters>
+						<ReplicationFlag>false</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code><![CDATA[100]]></Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<ColumnCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</LocationNameCode>
+						<InitializationType>SPECIFIED_NUMBER</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<Id>1796383727625</Id>
+							<TableReference>
+							</TableReference>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn>
+						</QuantityColumn>
+					</EmbeddedObject>
+				</RoadStopline>
+			</Presentation>
+
+				</Road>
+				<RoadJunction>
+					<Id>1796383727566</Id>
+					<Name><![CDATA[intersection6]]></Name>
+					<X>500</X><Y>150</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<FakeNode>false</FakeNode>
+
+			<Presentation>
+				<LaneConnector SourceId="1796383727569" TargetId="1796367338478">
+					<Id>1796383727607</Id>
+					<Name><![CDATA[laneConnector17]]></Name>
+					<X>518.6666706950532</X><Y>143.00022367833566</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-18.6666706950532</X><Y>6.999776321664342</Y></Point>
+						<Point><X>-9.999999999998408</X><Y>-5.7550171845832665E-6</Y></Point>
+						<Point><X>-37.33333333332723</X><Y>-2.1485397496689984E-5</Y></Point>
+						<Point><X>-27.33333333332888</X><Y>-1.5730380312106718E-5</Y></Point>
+						<Point><X>-18.6666706950532</X><Y>6.999776321664342</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
+				</LaneConnector>
+				<LaneConnector SourceId="1796367338478" TargetId="1796383727569">
+					<Id>1796383727609</Id>
+					<Name><![CDATA[laneConnector19]]></Name>
+					<X>481.3333293047019</X><Y>157.00020219293586</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>18.66667069529808</X><Y>-7.000202192935859</Y></Point>
+						<Point><X>9.999999999998352</X><Y>5.7550171845832665E-6</Y></Point>
+						<Point><X>37.33333333332712</X><Y>2.1485397468268275E-5</Y></Point>
+						<Point><X>27.333333333328824</X><Y>1.5730380283685008E-5</Y></Point>
+						<Point><X>18.66667069529808</X><Y>-7.000202192935859</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
+				</LaneConnector>
+				<LaneConnector SourceId="1796383707679" TargetId="1796383727569">
+					<Id>1796383727613</Id>
+					<Name><![CDATA[laneConnector21]]></Name>
+					<X>480</X><Y>177</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>20</X><Y>-27</Y></Point>
+						<Point><X>10</X><Y>0</Y></Point>
+						<Point><X>38.66666263802904</X><Y>-19.999776321666673</Y></Point>
+						<Point><X>28.666662638030743</X><Y>-19.999782076683857</Y></Point>
+						<Point><X>20</X><Y>-27</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
+				</LaneConnector>
+			</Presentation>
+
+				</RoadJunction>
+				<Road SourceId="1796382618808" TargetId="1796383859818">
+					<Id>1796382618811</Id>
+					<Name><![CDATA[roadRENEGE1]]></Name>
+					<X>285</X><Y>195</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<DelimiterWidth Class="UnitValue">
+						<Value Class="Double">0</Value>
+						<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+					</DelimiterWidth>
+					<RoadDelimiterColor>-16744448</RoadDelimiterColor>
+					<RoadDelimiterMaterial>null</RoadDelimiterMaterial>
+					<ForwardLanesCount>2</ForwardLanesCount>
+					<Bidirectional>false</Bidirectional>
+					<BackwardLanesCount>1</BackwardLanesCount>
+					<Points>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>-24.781</X><Y>-3.304</Y><Z>0</Z></Point>
+						<Point><X>20.343</X><Y>14.531</Y><Z>0</Z></Point>
+						<Point><X>35</X><Y>25</Y><Z>0</Z></Point>
+						<Point><X>14.657</X><Y>10.469</Y><Z>0</Z></Point>
+						<Point><X>60</X><Y>25</Y><Z>0</Z></Point>
+						<Point><X>155</X><Y>25</Y><Z>0</Z></Point>
+						<Point><X>130</X><Y>25</Y><Z>0</Z></Point>
+						<Point><X>179.038</X><Y>31.868</Y><Z>0</Z></Point>
+					</Points>
+
+			<Presentation>
+				<RoadStopline>
+					<Id>1796385335878</Id>
+					<Name><![CDATA[stopLine]]></Name>
+					<X>358</X><Y>250</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Offset>80.0</Offset>
+					<OnForwardSide>true</OnForwardSide>
+					<LeftLane>2</LeftLane>
+					<RightLane>0</RightLane>
+					<Junction>1796383859818</Junction>
+					<StartSpeedLimitSign>false</StartSpeedLimitSign>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">40</Value>
+						<Unit Class="SpeedUnits"><![CDATA[KPH]]></Unit>
+					</SpeedLimitValue>
+					<YieldSign>false</YieldSign>
+					<EndOfSpeedLimitSign>false</EndOfSpeedLimitSign>
+					<EmbeddedObject>
+						<Id>1796385335877</Id>
+						<ActiveObjectClass>
+							<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+							<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName><![CDATA[com.anylogic.libraries.modules.markup_descriptors]]></PackageName>
+								<ClassName><![CDATA[StopLineDescriptor]]></ClassName>
+								<ItemName><![CDATA[1587667461380]]></ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters>
+							<Parameter>
+								<Name><![CDATA[onCarPassed]]></Name>
+							</Parameter>
+						</Parameters>
+						<ReplicationFlag>false</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code><![CDATA[100]]></Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<ColumnCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</LocationNameCode>
+						<InitializationType>SPECIFIED_NUMBER</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<Id>1796385335876</Id>
+							<TableReference>
+							</TableReference>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn>
+						</QuantityColumn>
+					</EmbeddedObject>
+				</RoadStopline>
+			</Presentation>
+
+				</Road>
+				<RoadJunction>
+					<Id>1796383859818</Id>
+					<Name><![CDATA[intersection]]></Name>
+					<X>440</X><Y>235</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<FakeNode>false</FakeNode>
+
+			<Presentation>
+				<LaneConnector SourceId="1796382618811" TargetId="1796199895640">
+					<Id>1796385335857</Id>
+					<Name><![CDATA[laneConnector8]]></Name>
+					<X>440</X><Y>241</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>-6</Y></Point>
+						<Point><X>10</X><Y>0</Y></Point>
+						<Point><X>30</X><Y>6</Y></Point>
+						<Point><X>20</X><Y>6</Y></Point>
+						<Point><X>0</X><Y>-6</Y></Point>
+					</Points>
+					<SourceLane>0</SourceLane>
+					<TargetLane>0</TargetLane>
+					<CustomPoints>true</CustomPoints>
+				</LaneConnector>
+				<LaneConnector SourceId="1796382618811" TargetId="1796198644629">
+					<Id>1796385349139</Id>
+					<Name><![CDATA[laneConnector]]></Name>
+					<X>440</X><Y>227</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>8</Y></Point>
+						<Point><X>10</X><Y>0</Y></Point>
+						<Point><X>30</X><Y>-5</Y></Point>
+						<Point><X>20</X><Y>-5</Y></Point>
+						<Point><X>0</X><Y>8</Y></Point>
+					</Points>
+					<SourceLane>1</SourceLane>
+					<TargetLane>0</TargetLane>
+				</LaneConnector>
+			</Presentation>
+
+				</RoadJunction>
 			</Presentation>
 
 				</RoadNetwork>
@@ -6017,7 +6673,7 @@ trafficLight.turnOff();]]></Code>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
-					<Text><![CDATA[Bulking Rate (%)]]></Text>
+					<Text><![CDATA[Balking rate (%)]]></Text>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -6038,7 +6694,7 @@ trafficLight.turnOff();]]></Code>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
-					<Text><![CDATA[EVs that entered the queue (%)]]></Text>
+					<Text><![CDATA[EVs admitted (%)]]></Text>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -6207,7 +6863,7 @@ trafficLight.turnOff();]]></Code>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
 					<Text><![CDATA[text]]></Text>
-					<TextCode><![CDATA["" + carSource.count()]]></TextCode>
+					<TextCode><![CDATA["" + stationArrivals]]></TextCode>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -6251,7 +6907,7 @@ trafficLight.turnOff();]]></Code>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
 					<Text><![CDATA[text]]></Text>
-					<TextCode><![CDATA[String.format("%.1f", 100.0 * disposeBalked.count() / carSource.count())]]></TextCode>
+					<TextCode><![CDATA[String.format("%.1f", stationArrivals == 0 ? 0.0 : 100.0 * balkedEVs / stationArrivals)]]></TextCode>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -6273,7 +6929,7 @@ trafficLight.turnOff();]]></Code>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
 					<Text><![CDATA[text]]></Text>
-					<TextCode><![CDATA[String.format("%.1f", 100.0 * (carSource.count() - disposeBalked.count()) / carSource.count())]]></TextCode>
+					<TextCode><![CDATA[String.format("%.1f", stationArrivals == 0 ? 0.0 : 100.0 * (stationArrivals - balkedEVs) / stationArrivals)]]></TextCode>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -6295,7 +6951,7 @@ trafficLight.turnOff();]]></Code>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
 					<Text><![CDATA[text]]></Text>
-					<TextCode><![CDATA[String.format("%.1f", 100.0 * disposeReneged.count() / carSource.count())]]></TextCode>
+					<TextCode><![CDATA[String.format("%.1f", (stationArrivals - balkedEVs) == 0 ? 0.0 : 100.0 * renegedEVs / (stationArrivals - balkedEVs))]]></TextCode>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -6696,7 +7352,7 @@ trafficLight.turnOff();]]></Code>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
 					<Text><![CDATA[text]]></Text>
-					<TextCode><![CDATA[String.format("%.2f", queue.statsSize.mean())]]></TextCode>
+					<TextCode><![CDATA[String.format("%.2f", qLs.get(0).calculateMeanLineLength())]]></TextCode>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -8964,8 +9620,8 @@ lineLength += delta;]]></Body>
 				<StopOption><![CDATA[Stop at specified time]]></StopOption>
 				<InitialDate><![CDATA[1795651200000]]></InitialDate>
 				<InitialTime><![CDATA[0.0]]></InitialTime>
-				<FinalDate><![CDATA[1795669200000]]></FinalDate>
-				<FinalTime><![CDATA[300.0]]></FinalTime>
+				<FinalDate><![CDATA[1795669140000]]></FinalDate>
+				<FinalTime><![CDATA[299.0]]></FinalTime>
 			</ModelTimeProperties>
 			<BypassInitialScreen>true</BypassInitialScreen>
 		</SimulationExperiment>	

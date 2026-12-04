@@ -44,7 +44,8 @@
 		<ActiveObjectClass>
 			<Id>1795716024145</Id>
 			<Name><![CDATA[Main]]></Name>
-			<StartupCode><![CDATA[trafficLight.turnOff();]]></StartupCode>
+			<StartupCode><![CDATA[trafficLight.turnOff();
+openDispatchIfAvailable();]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1795716024148</Id>
@@ -250,21 +251,6 @@
 						<Type><![CDATA[double[]]]></Type>        
 						<InitialValue Class="CodeValue">
 							<Code><![CDATA[new double[24]]]></Code>
-						</InitialValue>
-					</Properties>
-				</Variable>
-				<Variable Class="PlainVariable">
-					<Id>1796382300539</Id>
-					<Name><![CDATA[acidle]]></Name>
-					<X>590</X><Y>810</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
-						<Type><![CDATA[boolean]]></Type>        
-						<InitialValue Class="CodeValue">
-							<Code><![CDATA[true]]></Code>
 						</InitialValue>
 					</Properties>
 				</Variable>
@@ -1460,67 +1446,28 @@ carSource.set_rate(dailyN * w[h], PER_MINUTE);]]></Action>
 					<Action><![CDATA[double now = time(MINUTE);
 for (Agent car : new java.util.ArrayList<Agent>(carMoveToEntry.getCars())) {
     EV ev = (EV) car;
-    if (ev.patienceDeadline == 0 && ev.ext(com.anylogic.libraries.road.CarExtension.class).getSpeed(MPS) < 0.1) {
-        ev.patienceDeadline = now + ev.patience;
-    }
     if (ev.patienceDeadline > 0 && now >= ev.patienceDeadline) {
-        // Finish the entry movement through its normal exit before disposing the car.
+        // Hand off the expired car to the reneging route.
         carMoveToEntry.processBlock.stopDelay(ev);
     }
 }]]></Action>
 				</Event>
-				<Event>
-					<Id>1796382103354</Id>
-					<Name><![CDATA[isACIdle]]></Name>
-					<X>590</X><Y>770</Y>
+			</Events>
+			<Functions>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[void]]></ReturnType>
+					<Id>1796400000500</Id>
+					<Name><![CDATA[openDispatchIfAvailable]]></Name>
+					<X>400</X><Y>735</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
-					<Properties TriggerType="timeout" Mode="cyclic">
-						<Timeout Class="CodeUnitValue">
-							<Code><![CDATA[1]]></Code>
-							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
-						</Timeout>
-						<Rate Class="CodeUnitValue">
-							<Code><![CDATA[1]]></Code>
-							<Unit Class="RateUnits"><![CDATA[PER_MINUTE]]></Unit>
-						</Rate>
-						<Id>1796382103352</Id>
-						<OccurrenceAtTime>true</OccurrenceAtTime>
-						<OccurrenceDate>1796457600000</OccurrenceDate>
-						<OccurrenceTime Class="CodeUnitValue">
-							<Code><![CDATA[0]]></Code>
-							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
-						</OccurrenceTime>
-						<RecurrenceCode Class="CodeUnitValue">
-							<Code><![CDATA[1]]></Code>
-							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
-						</RecurrenceCode>
-						<Condition><![CDATA[false]]></Condition>
-					</Properties>
-					<Action><![CDATA[if (poolAC.idle() > 0 && poolDC.idle() < 0) {
-	acidle = true;
-	hold.unblock();
-}
-
-else if (poolAC.idle() > 0) {
-	acidle = true;
-	hold.unblock();
-}
-
-else if (poolDC.idle() > 0) {
-	acidle = false;
-	hold.unblock();
-}
-
-else {
-	acidle = false;
-	hold.block();
-}]]></Action>
-				</Event>
-			</Events>
-			<Functions>
+					<Body><![CDATA[if (!chargerAssignmentPending && freeCPCount() > 0) {
+    hold.unblock();
+}]]></Body>
+				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>VOID</ReturnModificator>
 					<ReturnType><![CDATA[void]]></ReturnType>
@@ -1692,10 +1639,7 @@ for (int i = 0; i < w.length; i++) w[i] /= totalWeight;]]></Body>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[qLs.get(0).changeLineLength(1);
-if (freeCPCount() > 0) {
-    hold.unblock();
-}]]></Code>
+								<Code><![CDATA[openDispatchIfAvailable();]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1777,7 +1721,7 @@ if (freeCPCount() > 0) {
 						<Parameter>
 							<Name><![CDATA[condition]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[acidle]]></Code>
+								<Code><![CDATA[poolAC.idle() > 0]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1856,7 +1800,7 @@ if (freeCPCount() > 0) {
 						<Parameter>
 							<Name><![CDATA[condition]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[(queue.size() + road.nCars(true) + roadRENEGE1.nCars(true)) >= (freeCPCount() + 6)]]></Code>
+								<Code><![CDATA[qLs.get(0).lineLength >= queueCapacity + freeCPCount() - (chargerAssignmentPending ? 1 : 0)]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -1883,7 +1827,8 @@ if (freeCPCount() > 0) {
 						<Parameter>
 							<Name><![CDATA[onExitFalse]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[agent.patienceDeadline = time(MINUTE) + agent.patience]]></Code>
+								<Code><![CDATA[agent.patienceDeadline = time(MINUTE) + agent.patience;
+qLs.get(0).changeLineLength(1);]]></Code>
 							</Value>
 						</Parameter>
 					</Parameters>
@@ -2526,6 +2471,9 @@ if (freeCPCount() > 0) {
 					<Parameters>
 						<Parameter>
 							<Name><![CDATA[mode]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[self.BLOCK_AFTER_N_ENTITIES]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[nEntitiesForSelfBlock]]></Name>
@@ -2538,6 +2486,9 @@ if (freeCPCount() > 0) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[initiallyBlocked]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
@@ -2728,6 +2679,10 @@ if (freeCPCount() > 0) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[chargerAssignmentPending = false;
+openDispatchIfAvailable();]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRemove]]></Name>
@@ -3022,6 +2977,10 @@ if (freeCPCount() > 0) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[chargerAssignmentPending = false;
+openDispatchIfAvailable();]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRemove]]></Name>
@@ -3866,7 +3825,7 @@ if (freeCPCount() > 0) {
 						<Parameter>
 							<Name><![CDATA[stopLine]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[stopLine]]></Code>
+								<Code><![CDATA[stopLine9]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -4361,9 +4320,7 @@ if (freeCPCount() > 0) {
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[if (queue.size() > 0) {
-    hold.unblock();
-}]]></Code>
+								<Code><![CDATA[openDispatchIfAvailable();]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -4444,6 +4401,9 @@ if (freeCPCount() > 0) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitTrue]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[qLs.get(0).changeLineLength(-1);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitFalse]]></Name>
@@ -5831,7 +5791,7 @@ if (freeCPCount() > 0) {
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<Offset>74.46211251235322</Offset>
+					<Offset>53.0</Offset>
 					<OnForwardSide>true</OnForwardSide>
 					<LeftLane>1</LeftLane>
 					<RightLane>0</RightLane>
@@ -7392,7 +7352,7 @@ if (freeCPCount() > 0) {
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
 					<Text><![CDATA[text]]></Text>
-					<TextCode><![CDATA[String.format("%.2f", queue.statsSize.mean())]]></TextCode>
+					<TextCode><![CDATA[String.format("%.2f", qLs.get(0).calculateMeanLineLength())]]></TextCode>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>14</Size>
@@ -9660,8 +9620,8 @@ lineLength += delta;]]></Body>
 				<StopOption><![CDATA[Stop at specified time]]></StopOption>
 				<InitialDate><![CDATA[1795651200000]]></InitialDate>
 				<InitialTime><![CDATA[0.0]]></InitialTime>
-				<FinalDate><![CDATA[1795669200000]]></FinalDate>
-				<FinalTime><![CDATA[300.0]]></FinalTime>
+				<FinalDate><![CDATA[1795669140000]]></FinalDate>
+				<FinalTime><![CDATA[299.0]]></FinalTime>
 			</ModelTimeProperties>
 			<BypassInitialScreen>true</BypassInitialScreen>
 		</SimulationExperiment>	

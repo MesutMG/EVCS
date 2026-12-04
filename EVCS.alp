@@ -1841,7 +1841,7 @@ openDispatchIfAvailable();]]></StartupCode>
 					<Action><![CDATA[int h = (int) (time(MINUTE) % 24);
 if (w[0] == 0) initializeHourlyWeights();
 if (h == 0) dailyN = createDailyDemand();
-carSource.set_rate(dailyN * w[h] / 0.8, PER_MINUTE);]]></Action>
+carSource.set_rate(dailyN * w[h] / 0.3, PER_MINUTE);]]></Action>
 				</Event>
 				<Event>
 					<Id>1796370000002</Id>
@@ -5812,7 +5812,7 @@ openDispatchIfAvailable();]]></Code>
 						<Parameter>
 							<Name><![CDATA[probability]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[0.2]]></Code>
+								<Code><![CDATA[0.7]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
